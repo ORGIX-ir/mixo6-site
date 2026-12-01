@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="MiXO 6 — a personal gaming corner. Games, hardware, music and player stats.">
+  <title>MiXO 6 — Player Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="ambient ambient-red" aria-hidden="true"></div>
+  <div class="ambient ambient-green" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MiXO 6 home">
+      <span class="brand-mark">M<span>6</span></span>
+      <span class="brand-type">MiXO <b>6</b><small>PLAYER HUB / شخصی</small></span>
+    </a>
+    <div class="top-status"><i></i><span>SESSION ACTIVE</span><b>●</b><span>IRL // ONLINE</span></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="quickMenu">
+      <span>MENU</span><i><b></b><b></b></i>
+    </button>
+  </header>
+
+  <nav class="quick-menu" id="quickMenu" aria-label="Quick navigation" hidden>
+    <a href="#home">00 / START</a><a href="#games">01 / GAMES</a><a href="#pc-core">02 / PC CORE</a><a href="#sound-room">03 / SOUND</a><a href="#player-file">04 / PLAYER</a><a href="#workshop">05 / WORKSHOP</a><a href="#rate">06 / RATE</a>
+  </nav>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <aside class="side-index" aria-hidden="true"><span id="sideIndex">00</span><i></i><span>06</span></aside>
+  <aside class="scene-controls" aria-label="Stage controls">
+    <button type="button" id="scenePrev" aria-label="Previous stage">↑</button>
+    <span id="sceneCounter">01 / 07</span>
+    <button type="button" id="sceneNext" aria-label="Next stage">↓</button>
+  </aside>
+
+  <main>
+    <!-- HOME / GAME MENU -->
+    <section class="hero section" id="home" data-index="00">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><span class="pulse-dot"></span> PLAYER ONE // READY <span class="fa-inline">آماده‌ای؟</span></div>
+        <h1 class="hero-title"><span>MiXO</span><em>6</em></h1>
+        <div class="hero-subline"><span class="slash">////</span> NOT A TEAM. JUST MY CORNER OF THE NET.</div>
+        <p class="hero-desc">Games. Hardware. Music. A little chaos.<br><span class="fa-text" lang="fa" dir="rtl">یه گوشه برای چیزایی که دوست دارم.</span></p>
+
+        <div class="start-console">
+          <div class="console-top"><span>NEW SESSION</span><span class="console-status"><i></i> READY</span></div>
+          <label class="callsign-label" for="callSign">WHAT'S YOUR NAME? <span lang="fa" dir="rtl">اسمت چیه؟ (اختیاری)</span></label>
+          <div class="callsign-row"><span class="input-prefix">&gt;_</span><input id="callSign" name="callSign" type="text" maxlength="20" autocomplete="nickname" placeholder="Enter a callsign..."><button id="saveCallSign" type="button" aria-label="Save player name">SAVE</button></div>
+          <div class="console-actions">
+            <a class="main-start" href="#games" id="startButton"><span class="play-triangle">▶</span> START GAME <span class="fa-inline">شروع</span><b>↗</b></a>
+            <a class="rate-shortcut" href="#rate"><span>★</span> RATE THIS SETUP <small>امتیاز بده</small></a>
+          </div>
+          <div class="console-foot"><span>PRESS START TO ENTER</span><span>PLAYER: <b id="callSignPreview">GUEST</b></span></div>
+        </div>
+        <div class="hero-micro"><span>AGE: <b>NONE OF YOUR BUSINESS.</b></span><span class="micro-sep"></span><span>EST. IN THE LOBBY</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Animated MiXO six emblem">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-orbit orbit-c"></div>
+        <div class="hero-cross cross-one">+</div><div class="hero-cross cross-two">+</div>
+        <div class="hero-emblem"><div class="emblem-scan"></div><span class="emblem-m">M</span><span class="emblem-six">6</span><span class="emblem-caption">MIXO // PLAYER CORE</span></div>
+        <div class="float-chip chip-a"><i></i> FPS / SURVIVAL</div>
+        <div class="float-chip chip-b">4070 Ti <span>GPU</span></div>
+        <div class="float-chip chip-c">110–220 <span>AVG PING</span></div>
+        <div class="visual-coords">35° 18' N<br>50° 00' E</div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL / NEXT STAGE <b>↓</b></span><span>هر اسکرول = یک مرحله</span><span>V 06.26</span></div>
+    </section>
+
+    <!-- GAME VAULT -->
+    <section class="section games-section" id="games" data-index="01">
+      <div class="section-inner">
+        <div class="section-topline"><span class="eyebrow"><i></i> 01 / GAME VAULT <b lang="fa" dir="rtl">بازی‌ها</b></span><span class="tiny-counter">LIBRARY // 08 TITLES</span></div>
+        <div class="section-heading-row"><h2>MY <span>GAMES.</span></h2><p class="heading-note">Pick one. <span lang="fa" dir="rtl">کدومو می‌زنی؟</span></p></div>
+        <div class="game-filter-row"><span>ALL PLATFORMS <b>●</b></span><span>SELECT A COVER TO INSPECT</span><span class="game-selected-label" id="gameSelected">NO GAME SELECTED</span></div>
+        <div class="game-grid" id="gameGrid">
+          <button class="game-card" type="button" data-game="0"><span class="game-number">01</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/359550/library_600x900.jpg" alt="Rainbow Six Siege cover" loading="lazy"><span class="game-shade"></span><span class="game-title">RAINBOW SIX SIEGE</span><span class="game-genre">TACTICAL / FPS</span><span class="game-open">↗</span></button>
+          <button class="game-card" type="button" data-game="1"><span class="game-number">02</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_600x900.jpg" alt="Counter-Strike 2 cover" loading="lazy"><span class="game-shade"></span><span class="game-title">COUNTER-STRIKE 2</span><span class="game-genre">COMPETITIVE / FPS</span><span class="game-open">↗</span></button>
+          <button class="game-card" type="button" data-game="2"><span class="game-number">03</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2073620/library_600x900.jpg" alt="Arena Breakout Infinite cover" loading="lazy"><span class="game-shade"></span><span class="game-title">ARENA BREAKOUT</span><span class="game-genre">EXTRACTION / FPS</span><span class="game-open">↗</span></button>
+          <button class="game-card" type="button" data-game="3"><span class="game-number">04</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2807960/library_600x900.jpg" alt="Battlefield 6 cover" loading="lazy"><span class="game-shade"></span><span class="game-title">BATTLEFIELD 6</span><span class="game-genre">MILITARY / FPS</span><span class="game-open">↗</span></button>
+          <button class="game-card" type="button" data-game="4"><span class="game-number">05</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_600x900.jpg" alt="Rust cover" loading="lazy"><span class="game-shade"></span><span class="game-title">RUST</span><span class="game-genre">SURVIVAL</span><span class="game-open">↗</span></button>
+          <button class="game-card" type="button" data-game="5"><span class="game-number">06</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/529340/library_600x900.jpg" alt="Victoria 3 cover" loading="lazy"><span class="game-shade"></span><span class="game-title">VICTORIA 3</span><span class="game-genre">GRAND STRATEGY</span><span class="game-open">↗</span></button>
+          <button class="game-card" type="button" data-game="6"><span class="game-number">07</span><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg" alt="GTA Online cover" loading="lazy"><span class="game-shade"></span><span class="game-title">GTA ONLINE</span><span class="game-genre">OPEN WORLD</span><span class="game-open">↗</span></button>
+          <button class="game-card other-card" type="button" data-game="7"><div class="other-art"><span>+∞</span><b>MORE<br>LOADING</b></div><span class="game-number">08</span><span class="game-title">OTHER GAMES</span><span class="game-genre">ROTATION / RANDOM</span><span class="game-open">↗</span></button>
+        </div>
+        <div class="game-inspector" aria-live="polite"><div class="inspector-mark">M6</div><div><span class="inspector-label">SELECTED LOADOUT</span><strong id="inspectName">CHOOSE A GAME</strong><p id="inspectNote" lang="fa" dir="rtl">برای دیدن اطلاعات، روی یکی از کاورها بزن.</p></div><span class="inspector-arrow">↗</span></div>
+      </div>
+    </section>
+
+    <!-- FULL SCREEN PC BOARD -->
+    <section class="pc-section" id="pc-core" data-index="02">
+      <div class="pc-top-ui"><span class="eyebrow"><i></i> 02 / PC CORE <b lang="fa" dir="rtl">قلب سیستم</b></span><span class="pc-live"><i></i> POWER ON // 64 GB DDR5</span></div>
+      <div class="pc-title"><h2>THE <span>RIG.</span></h2><span>HOVER / TAP · DRAG TO ORBIT · قطعات رو لمس کن</span></div>
+      <div class="board-stage">
+        <div class="board-backlight"></div>
+        <canvas id="pcScene" class="pc-scene-canvas" aria-label="Interactive three-dimensional motherboard, with a rotating RTX 4070 Ti triple-fan graphics card"></canvas>
+        <svg class="motherboard" viewBox="0 45 1500 755" role="img" aria-label="Interactive motherboard illustration with CPU, RAM, GPU and power components">
+          <defs>
+            <linearGradient id="pcbFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2923"/><stop offset=".52" stop-color="#101b17"/><stop offset="1" stop-color="#11191b"/></linearGradient>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3d4948"/><stop offset=".48" stop-color="#171f22"/><stop offset="1" stop-color="#59615d"/></linearGradient>
+            <linearGradient id="gpuMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#505b58"/><stop offset=".3" stop-color="#252d30"/><stop offset="1" stop-color="#13191c"/></linearGradient>
+            <radialGradient id="fanHub"><stop stop-color="#e5e9e2"/><stop offset=".16" stop-color="#70817a"/><stop offset=".42" stop-color="#202a29"/><stop offset="1" stop-color="#0c1112"/></radialGradient>
+            <filter id="greenGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="redGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="pcbDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#9aff52" opacity=".1"/><circle cx="19" cy="17" r=".8" fill="#ff5861" opacity=".1"/></pattern>
+          </defs>
+          <!-- PCB body -->
+          <rect x="72" y="58" width="1356" height="735" rx="28" fill="#060908" opacity=".85" transform="translate(0 13)"/>
+          <rect x="72" y="58" width="1356" height="735" rx="28" fill="url(#pcbFill)" stroke="#52645a" stroke-width="3"/>
+          <rect x="87" y="73" width="1326" height="705" rx="20" fill="url(#pcbDots)" stroke="#354d40" stroke-width="1"/>
+          <path d="M105 126 H300 V170 H390 M110 690 H258 V620 H390 M1378 145 H1260 V198 H1180 M1380 700 H1270 V640 H1180" stroke="#5d805e" stroke-width="4" fill="none" opacity=".3"/>
+          <!-- Fixed board traces, energized overlay animated in CSS -->
+          <g class="traces trace-base" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120 210 H255 V260 H405 M130 620 H280 V570 H390 M560 100 V145 H690 V178 M850 90 V145 H970 V180 M1120 90 V150 H1220 V220 M1380 330 H1280 V380 H1160 M1380 530 H1280 V480 H1160 M350 760 V700 H470 V660 M730 770 V720 H850 V670 M1100 770 V720 H1010 V680"/>
+            <path d="M130 300 H230 V340 H420 M140 500 H250 V460 H420 M980 100 V155 H1120 V190 M1300 600 H1200 V565 H1100 M400 100 V140 H500 V170 M1030 760 V720 H950 V670"/>
+          </g>
+          <g class="traces trace-live" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120 210 H255 V260 H405 M130 620 H280 V570 H390 M560 100 V145 H690 V178 M850 90 V145 H970 V180 M1120 90 V150 H1220 V220 M1380 330 H1280 V380 H1160 M1380 530 H1280 V480 H1160 M350 760 V700 H470 V660 M730 770 V720 H850 V670 M1100 770 V720 H1010 V680"/>
+            <path d="M130 300 H230 V340 H420 M140 500 H250 V460 H420 M980 100 V155 H1120 V190 M1300 600 H1200 V565 H1100 M400 100 V140 H500 V170 M1030 760 V720 H950 V670"/>
+          </g>
+          <g class="trace-live-red" fill="none" stroke-linecap="round"><path d="M140 410 H260 V385 H410 M1080 250 H1200 V280 H1370 M770 760 V690 H830 V650 M1240 720 V660 H1150 V620"/></g>
+          <!-- Layered cable channels: dark sleeving, metallic edges and live current -->
+          <g class="cable-runs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="cable-shell" d="M180 372 C255 372 270 420 340 420 H455 C478 420 488 400 488 374"/>
+            <path class="cable-edge cable-green" d="M180 372 C255 372 270 420 340 420 H455 C478 420 488 400 488 374"/>
+            <path class="cable-current cable-green" d="M180 372 C255 372 270 420 340 420 H455 C478 420 488 400 488 374"/>
+            <path class="cable-shell" d="M735 453 C735 475 760 485 790 485 H1125 C1150 485 1170 465 1170 438"/>
+            <path class="cable-edge cable-red" d="M735 453 C735 475 760 485 790 485 H1125 C1150 485 1170 465 1170 438"/>
+            <path class="cable-current cable-red" d="M735 453 C735 475 760 485 790 485 H1125 C1150 485 1170 465 1170 438"/>
+            <path class="cable-shell" d="M260 718 C260 750 300 754 335 754 H1120 C1165 754 1200 728 1200 690"/>
+            <path class="cable-edge cable-green" d="M260 718 C260 750 300 754 335 754 H1120 C1165 754 1200 728 1200 690"/>
+            <path class="cable-current cable-green" d="M260 718 C260 750 300 754 335 754 H1120 C1165 754 1200 728 1200 690"/>
+            <path class="cable-shell" d="M1250 210 C1320 210 1330 245 1330 295 V360"/>
+            <path class="cable-edge cable-red" d="M1250 210 C1320 210 1330 245 1330 295 V360"/>
+            <path class="cable-current cable-red" d="M1250 210 C1320 210 1330 245 1330 295 V360"/>
+          </g>
+          <g class="cable-nodes"><circle cx="180" cy="372" r="7"/><circle cx="488" cy="374" r="7"/><circle cx="735" cy="453" r="7"/><circle cx="1170" cy="438" r="7"/><circle cx="260" cy="718" r="7"/><circle cx="1200" cy="690" r="7"/></g>
+          <!-- board I/O and slots -->
+          <g class="solder-points" fill="#91a89a" opacity=".58"><circle cx="110" cy="98" r="6"/><circle cx="1390" cy="98" r="6"/><circle cx="110" cy="750" r="6"/><circle cx="1390" cy="750" r="6"/><circle cx="735" cy="98" r="5"/><circle cx="735" cy="750" r="5"/></g>
+          <g class="board-label"><text x="115" y="112">MIXO / CUSTOM BOARD VISUAL</text><text x="1310" y="748" text-anchor="end">PCB // REV 06</text></g>
+          <!-- VRM component group -->
+          <g class="board-part" data-part="vrm" tabindex="0" role="button" aria-label="Voltage regulator modules">
+            <rect class="hit-area" x="245" y="145" width="170" height="205" rx="12"/>
+            <g class="vrm-heatsink"><rect x="268" y="170" width="120" height="145" rx="8" fill="url(#metal)" stroke="#738277"/><path d="M284 182 V302 M300 182 V302 M316 182 V302 M332 182 V302 M348 182 V302 M364 182 V302" stroke="#85958b" stroke-width="5" opacity=".45"/></g>
+            <text x="328" y="338" text-anchor="middle">VRM / POWER</text>
+          </g>
+          <!-- CPU socket -->
+          <g class="board-part active" data-part="cpu" tabindex="0" role="button" aria-label="Intel Core i5 14600KF processor">
+            <rect class="hit-area" x="445" y="145" width="380" height="310" rx="16"/>
+            <rect x="472" y="166" width="328" height="275" rx="16" fill="#151c1c" stroke="#77857b" stroke-width="3"/>
+            <rect x="492" y="186" width="288" height="235" rx="10" fill="url(#metal)" stroke="#8c978c"/>
+            <rect x="518" y="212" width="236" height="183" rx="8" fill="#101718" stroke="#9ca89c" stroke-width="2"/>
+            <path d="M540 235 H732 M540 254 H732 M540 353 H732" stroke="#84948a" opacity=".2"/>
+            <text x="636" y="292" class="cpu-brand" text-anchor="middle">INTEL CORE</text><text x="636" y="329" class="cpu-model" text-anchor="middle">i5 / 14600KF</text>
+            <text x="636" y="467" text-anchor="middle">CPU SOCKET / LGA 1700</text>
+          </g>
+          <!-- RAM slots -->
+          <g class="board-part" data-part="ram" tabindex="0" role="button" aria-label="64 gigabyte DDR5 RAM at 6000 megahertz">
+            <rect class="hit-area" x="885" y="135" width="220" height="340" rx="12"/>
+            <g class="ram-slots">
+              <rect x="910" y="163" width="32" height="267" rx="5" fill="#121817" stroke="#7d8f81"/><rect x="954" y="163" width="32" height="267" rx="5" fill="#121817" stroke="#7d8f81"/><rect x="998" y="163" width="32" height="267" rx="5" fill="#121817" stroke="#7d8f81"/><rect x="1042" y="163" width="32" height="267" rx="5" fill="#121817" stroke="#7d8f81"/>
+              <rect x="916" y="176" width="20" height="220" fill="#8acb42" opacity=".75"/><rect x="960" y="176" width="20" height="220" fill="#ff5e65" opacity=".65"/><rect x="1004" y="176" width="20" height="220" fill="#8acb42" opacity=".75"/><rect x="1048" y="176" width="20" height="220" fill="#ff5e65" opacity=".65"/>
+              <path d="M910 400 H942 M954 400 H986 M998 400 H1030 M1042 400 H1074" stroke="#d7dfd7" stroke-width="4"/>
+            </g>
+            <text x="992" y="454" text-anchor="middle">DDR5 / MEMORY BANK</text>
+          </g>
+          <!-- M.2 / chipset -->
+          <g class="board-part" data-part="storage" tabindex="0" role="button" aria-label="M.2 storage area">
+            <rect class="hit-area" x="1135" y="260" width="215" height="190" rx="10"/>
+            <rect x="1170" y="285" width="150" height="42" rx="5" fill="#171f20" stroke="#78867e"/><rect x="1190" y="297" width="74" height="18" rx="3" fill="#7e9c75" opacity=".65"/><circle cx="1300" cy="306" r="5" fill="#a4b3a5"/>
+            <rect x="1195" y="350" width="110" height="72" rx="8" fill="#151e1c" stroke="#718173"/><text x="1250" y="391" text-anchor="middle" font-size="18">M.2</text><text x="1245" y="445" text-anchor="middle">STORAGE / PCIe</text>
+          </g>
+          <!-- GPU board: card + three fans -->
+          <g class="board-part" data-part="gpu" tabindex="0" role="button" aria-label="NVIDIA GeForce RTX 4070 Ti graphics card">
+            <rect class="hit-area" x="165" y="495" width="1040" height="235" rx="25"/>
+            <rect x="190" y="520" width="980" height="175" rx="22" fill="#080d10" stroke="#9aa49a" stroke-width="3"/>
+            <rect x="208" y="532" width="944" height="150" rx="18" fill="url(#gpuMetal)" stroke="#4b6257" stroke-width="2"/>
+            <path d="M218 548 H1143 M218 668 H1143" stroke="#a0aba0" opacity=".22" stroke-width="2"/>
+            <path d="M220 536 L330 536 L295 680 L220 680 Z M1048 536 L1140 536 L1140 680 L1010 680 Z" fill="#161f20" opacity=".75"/>
+            <g class="gpu-fan fan-left" transform="translate(410 607)"><circle r="65" fill="#0a0e10" stroke="#9aa99b" stroke-width="2"/><circle r="56" fill="#1b2725" stroke="#52675a"/><g class="fan-rotor"><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d"/><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d" transform="rotate(120)"/><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d" transform="rotate(240)"/></g><circle r="14" fill="url(#fanHub)" stroke="#b6c1b6"/><circle r="4" fill="#e2e8df"/></g>
+            <g class="gpu-fan fan-mid" transform="translate(680 607)"><circle r="65" fill="#0a0e10" stroke="#9aa99b" stroke-width="2"/><circle r="56" fill="#1b2725" stroke="#52675a"/><g class="fan-rotor"><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d"/><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d" transform="rotate(120)"/><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d" transform="rotate(240)"/></g><circle r="14" fill="url(#fanHub)" stroke="#b6c1b6"/><circle r="4" fill="#e2e8df"/></g>
+            <g class="gpu-fan fan-right" transform="translate(950 607)"><circle r="65" fill="#0a0e10" stroke="#9aa99b" stroke-width="2"/><circle r="56" fill="#1b2725" stroke="#52675a"/><g class="fan-rotor"><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d"/><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d" transform="rotate(120)"/><path d="M0 -48 C22 -48 32 -26 15 -7 C9 2 4 5 0 12 C-7 -4 -13 -14 -15 -25 C-17 -38 -11 -48 0 -48Z" fill="#899a8d" transform="rotate(240)"/></g><circle r="14" fill="url(#fanHub)" stroke="#b6c1b6"/><circle r="4" fill="#e2e8df"/></g>
+            <path d="M1060 556 l42 0 l0 102 l-42 0" fill="none" stroke="#d2d7cf" stroke-width="3" opacity=".6"/>
+            <text x="680" y="700" text-anchor="middle">GEFORCE RTX // TRIPLE FAN COOLING</text>
+          </g>
+          <!-- power connectors / decorative components -->
+          <g class="board-part" data-part="power" tabindex="0" role="button" aria-label="Power delivery and connections"><rect class="hit-area" x="120" y="335" width="170" height="145" rx="12"/><rect x="147" y="354" width="112" height="86" rx="8" fill="#161d1d" stroke="#7e8d81"/><g fill="#a2b7a3"><rect x="162" y="368" width="12" height="55"/><rect x="182" y="368" width="12" height="55"/><rect x="202" y="368" width="12" height="55"/><rect x="222" y="368" width="12" height="55"/></g><text x="203" y="466" text-anchor="middle">POWER / I-O</text></g>
+          <g class="board-part" data-part="chipset" tabindex="0" role="button" aria-label="Chipset"><rect class="hit-area" x="1150" y="490" width="195" height="185" rx="12"/><rect x="1180" y="520" width="145" height="118" rx="12" fill="#1b2524" stroke="#859388"/><path d="M1200 540 H1305 M1200 557 H1305 M1200 574 H1305 M1200 591 H1305" stroke="#84998b" opacity=".55" stroke-width="4"/><text x="1250" y="658" text-anchor="middle">CHIPSET</text></g>
+        </svg>
+        <div class="board-hud hud-top-left"><span>01 / MOTHERBOARD · مادربرد</span><b>LIVE CURRENT <i></i></b></div>
+        <div class="board-hud hud-bottom-left"><span>GPU FANS</span><b>03 / SPINNING</b><span class="hud-divider"></span><span>PCB</span><b>LIVE FLOW</b></div>
+        <aside class="part-inspector" id="partInspector" aria-live="polite">
+          <div class="inspector-top"><span id="partType">01 / PROCESSOR</span><span class="inspector-live"><i></i> CONNECTED</span></div>
+          <div class="part-symbol" id="partSymbol">▣</div>
+          <h3 id="partName">CORE<br>ENGINE.</h3>
+          <p id="partModel">Intel Core i5-14600KF</p>
+          <div class="part-stats"><div><span>MODULE</span><b id="partSpecA">CPU</b></div><div><span>BUILD</span><b id="partSpecB">14TH GEN</b></div></div>
+          <div class="part-desc" id="partDesc">Main processor. Tap any component on the board to inspect it.</div>
+          <div class="inspector-footer"><span>HOVER / TAP COMPONENT</span><span lang="fa" dir="rtl">جزئیات قطعه</span></div>
+        </aside>
+        <div class="board-callout callout-gpu">RTX 4070 Ti <span>GRAPHICS CARD</span></div>
+        <div class="board-callout callout-cpu">i5-14600KF <span>PROCESSOR</span></div>
+      </div>
+      <div class="pc-bottomline"><span>64 GB / DDR5 / 6000</span><span>هر قطعه رو لمس کن <b>↗</b></span><span>BOARD VISUAL // M6</span></div>
+    </section>
+
+    <!-- MUSIC ROOM -->
+    <section class="section music-section" id="sound-room" data-index="03">
+      <div class="section-inner">
+        <div class="section-topline"><span class="eyebrow"><i></i> 03 / SOUND ROOM <b lang="fa" dir="rtl">اتاق صدا</b></span><span class="tiny-counter">PLAYLIST // PERSONAL ROTATION</span></div>
+        <div class="section-heading-row"><h2>PRESS <span>PLAY.</span></h2><p class="heading-note">Headphones on. <span lang="fa" dir="rtl">صدا رو زیاد کن</span></p></div>
+        <div class="music-console">
+          <div class="now-playing-panel">
+            <div class="player-screen-top"><span><i class="pulse-dot"></i> NOW PLAYING / NOW SELECTED</span><span id="musicSourceTag">APPLE MUSIC</span></div>
+            <div class="record-stage" id="recordStage">
+              <div class="record-disc"><div class="record-grooves"></div><div class="record-label"><span id="recordInitial">M</span><small>MIXO 6</small></div></div>
+              <div class="record-orbit orbit-red"></div><div class="record-orbit orbit-lime"></div>
+              <div class="waveform" id="waveform" aria-hidden="true"></div>
+              <div class="record-sticker">SIDE A<br>VOL. 06</div>
+            </div>
+            <div class="track-now"><span class="now-overline" id="nowLabel">01 / SELECTED</span><h3 id="nowTitle">MELATONIN</h3><p id="nowArtist">XWHISKY &amp; PIDAR</p></div>
+            <div class="player-actions"><button class="play-load" id="loadTrack" type="button"><span>▶</span> RELOAD STREAM</button><a id="openTrack" href="https://music.apple.com/us/album/melatonin-single/6839274064" target="_blank" rel="noopener">OPEN SOURCE ↗</a></div>
+            <div class="music-transport" aria-hidden="true"><span class="transport-time">MIXO / 06</span><div class="transport-line"><i></i></div><span class="transport-time">LIVE FEED</span></div>
+            <p class="play-help" id="playHelp">ترک را انتخاب کن؛ پلیر همان‌جا باز می‌شود. دکمه پخش داخل خود سرویس را بزن.</p>
+          </div>
+          <div class="music-right">
+            <div class="tracklist-head"><span>QUEUE / 04 TRACKS · پلی‌لیست</span><span>CHOOSE A TRACK <b>↓</b></span></div>
+            <div class="track-list" id="trackList">
+              <button class="track-row selected" type="button" data-track="0"><span class="track-index">01</span><span class="track-cover cover-melatonin"><b>M</b><i>✳</i></span><span class="track-text"><strong>Melatonin</strong><small>XWHISKY &amp; Pidar</small></span><span class="track-duration">04:06</span><span class="track-play">▶</span></button>
+              <button class="track-row" type="button" data-track="1"><span class="track-index">02</span><span class="track-cover cover-toxic"><b>TL</b><i>!</i></span><span class="track-text"><strong>TOXIC LUV</strong><small>GUCCIFLAME × Kagan</small></span><span class="track-duration">02:53</span><span class="track-play">▶</span></button>
+              <button class="track-row" type="button" data-track="2"><span class="track-index">03</span><span class="track-cover cover-naro"><b>30</b><i>///</i></span><span class="track-text"><strong>Naro / 30imps</strong><small>SoundCloud / لینک ارسالی</small></span><span class="track-duration">—:—</span><span class="track-play">▶</span></button>
+              <button class="track-row" type="button" data-track="3"><span class="track-index">04</span><span class="track-cover cover-dige"><b>DLN</b><i>×</i></span><span class="track-text"><strong>Dige Luvi Ni</strong><small>Frazi Boi · Amazon Music catalogue</small></span><span class="track-duration">—:—</span><span class="track-play">↗</span></button>
+            </div>
+            <div class="provider-player" id="providerPlayer">
+              <div class="provider-placeholder"><span class="provider-icon">♫</span><div><strong>PLAYER STANDBY</strong><small>Select any track to open its player</small></div><span class="equalizer idle"><i></i><i></i><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="music-footnote"><span>PLATFORM PLAYER / پخش از منبع اصلی</span><span lang="fa" dir="rtl">پخش از منبع اصلی</span><p id="musicFootnote">The selected player loads from its music platform. Playback can depend on that service, its region and account rules.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER PROFILE -->
+    <section class="section player-section" id="player-file" data-index="04">
+      <div class="section-inner">
+        <div class="section-topline"><span class="eyebrow"><i></i> 04 / PLAYER FILE <b lang="fa" dir="rtl">پروفایل</b></span><span class="tiny-counter">PLAYER ID // 0006</span></div>
+        <div class="profile-layout">
+          <div class="identity-card">
+            <div class="identity-top"><span>PLAYER PROFILE / 01</span><span class="identity-status"><i></i> ACTIVE</span></div>
+            <div class="identity-glitch">M<span>6</span></div>
+            <div class="identity-name"><small>PLAYER NAME</small><h2>HAMID<br><em>MIXO.</em></h2><p id="playerGreeting">Welcome to the loadout.</p></div>
+            <div class="identity-bottom"><span>AGE</span><b>NONE OF YOUR BUSINESS.</b><span class="id-stamp">MIXO / 06</span></div>
+            <div class="social-links"><a href="https://steamcommunity.com/id/MIXO6/" target="_blank" rel="noopener"><span>↗</span> STEAM PROFILE</a><a href="https://www.instagram.com/HAMID_MIXO/" target="_blank" rel="noopener"><span>◎</span> INSTAGRAM</a></div>
+          </div>
+          <div class="stats-stack">
+            <div class="stat-box"><div class="stat-box-head"><span>RANK DATA / 01</span><b>CS2</b></div><div class="stat-main"><strong>15,000</strong><span>PREMIER<br>RATING</span></div><div class="stat-meter"><i style="width:75%"></i></div><div class="stat-bottom"><span>COUNTER-STRIKE 2</span><span>15K</span></div></div>
+            <div class="stat-box rank-red"><div class="stat-box-head"><span>RANK DATA / 02</span><b>R6</b></div><div class="stat-main"><strong>GOLD</strong><span>CURRENT<br>RANK</span></div><div class="stat-meter"><i style="width:54%"></i></div><div class="stat-bottom"><span>RAINBOW SIX SIEGE</span><span>RANKED</span></div></div>
+            <div class="stat-box ping-box"><div class="stat-box-head"><span>NETWORK / PING</span><b>AVG.</b></div><div class="ping-value">110<span>–</span>220 <small>MS</small></div><div class="ping-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="stat-bottom"><span>LATENCY VARIES</span><span>LIVE FEEL</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSHOP -->
+    <section class="section workshop-section" id="workshop" data-index="05">
+      <div class="section-inner workshop-inner">
+        <div class="section-topline"><span class="eyebrow"><i></i> 05 / WORKSHOP <b lang="fa" dir="rtl">در حال ساخت</b></span><span class="tiny-counter">WIP // 01</span></div>
+        <div class="workshop-visual"><div class="workshop-orbit"></div><div class="workshop-core"><span>WIP</span><b>⚙</b></div><div class="workshop-lines"><i></i><i></i><i></i><i></i></div></div>
+        <div class="workshop-copy"><span class="workshop-kicker">CURRENT PROJECT / 001</span><h2>BUILDING<br><em>IN PROGRESS.</em></h2><p>Something is being cooked. No spoilers yet.</p><a href="https://rtx-game.rtx-game.workers.dev/" target="_blank" rel="noopener" class="project-link"><span>OPEN PROJECT</span><b>↗</b></a><small lang="fa" dir="rtl">یه چیزی تو راهه...</small></div>
+      </div>
+    </section>
+
+    <!-- RATE -->
+    <section class="section rate-section" id="rate" data-index="06">
+      <div class="section-inner rate-inner">
+        <div class="section-topline"><span class="eyebrow"><i></i> 06 / YOUR TURN <b lang="fa" dir="rtl">نوبت توئه</b></span><span class="tiny-counter">FEEDBACK / OPTIONAL</span></div>
+        <div class="rate-layout">
+          <div><h2>RATE<br><span>THE RIG.</span></h2><p>Got a score? Drop it. <span lang="fa" dir="rtl">نظرت چیه؟</span></p><div class="rate-stamp">M6<br>★ ★ ★ ★ ★</div></div>
+          <div class="rating-panel">
+            <div class="rating-head"><span>YOUR SCORE</span><span id="ratingValue">— / 5</span></div>
+            <div class="rating-stars" role="group" aria-label="Rate this site from one to five stars"><button type="button" data-star="1" aria-label="1 star">★</button><button type="button" data-star="2" aria-label="2 stars">★</button><button type="button" data-star="3" aria-label="3 stars">★</button><button type="button" data-star="4" aria-label="4 stars">★</button><button type="button" data-star="5" aria-label="5 stars">★</button></div>
+            <label for="ratingNote">OPTIONAL MESSAGE / پیام کوتاه</label><textarea id="ratingNote" rows="3" maxlength="240" placeholder="Leave a thought... (optional)"></textarea>
+            <button type="button" class="submit-rating" id="submitRating">SAVE MY RATING <span>↗</span></button>
+            <p class="rating-status" id="ratingStatus" aria-live="polite">No account needed. Your rating stays in this browser.</p>
+          </div>
+        </div>
+        <footer class="site-footer"><a href="#home" class="footer-mark">MiXO <b>6</b></a><span>BUILT FOR FUN / NOT FOR FLEX</span><a href="#home">BACK TO TOP ↑</a><span lang="fa" dir="rtl">آخرش هم یه امتیاز بده :)</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">MiXO 6 needs JavaScript enabled for the interactive board, music selectors and rating control.</div></noscript>
+</body>
+</html>
