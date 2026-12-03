@@ -16,10 +16,13 @@ A personal full-screen gaming room built with Three.js, HTML and CSS for GitHub 
 Use a local static server such as VS Code Live Server. ES modules and import maps may not work correctly when opening the page directly with a `file://` URL.
 
 ## Publish with GitHub Pages
-1. Keep `index.html`, `styles.css`, `app.js` and this README in the repository root.
-2. Open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select `main`, and choose `/(root)`.
-4. Save, wait for the Pages deployment, then open the published URL.
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. The included `.github/workflows/deploy.yml` workflow deploys the root files on every push to `main`.
+4. Watch the **Actions** tab for the deployment. The published address will be `https://orgix-ir.github.io/mixo6-site/`.
+
+## Validation
+The `.github/workflows/validate.yml` workflow checks JavaScript syntax with Node.js and confirms the required site files exist.
 
 ## Notes
 - Three.js is pinned to version 0.169.0 through jsDelivr.
