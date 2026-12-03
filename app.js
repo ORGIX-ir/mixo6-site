@@ -858,7 +858,7 @@ function initControls() {
       closePanel();
       return;
     }
-    if(!state.started||panel.classList.contains('is-open'))return;
+    if(!state.started)return;
     if(event.key==='ArrowDown'||event.key==='PageDown')goStage(state.stage+1);
     if(event.key==='ArrowUp'||event.key==='PageUp')goStage(state.stage-1);
   });
@@ -867,18 +867,19 @@ function initControls() {
     touchStart = event.changedTouches[0].clientY;
   },{passive:true});
   window.addEventListener('touchend',event=>{
-    if(!state.started||panel.classList.contains('is-open'))return;
+    if(!state.started)return;
     const delta = touchStart-event.changedTouches[0].clientY;
     if(Math.abs(delta)>55)goStage(state.stage+(delta>0?1:-1));
   },{passive:true});
   window.addEventListener('wheel',event=>{
-    if(!state.started||panel.classList.contains('is-open'))return;
+    if(!state.started)return;
     if(Math.abs(event.deltaY)<20)return;
     const now = performance.now();
     if(now-state.lastWheel<720)return;
     state.lastWheel = now;
+    event.preventDefault();
     goStage(state.stage+(event.deltaY>0?1:-1));
-  },{passive:true});
+  },{passive:false});
 }
 
 function boot() {
