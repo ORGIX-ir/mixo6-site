@@ -74,6 +74,7 @@ let fanRotors = [];
 let circuitPackets = [];
 let hoverSection = '';
 const clock = new THREE.Clock();
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function showToast(message) {
   toast.textContent = message;
@@ -549,6 +550,7 @@ function initThree() {
   controls.enableDamping = true;
   controls.dampingFactor = .06;
   controls.enablePan = false;
+  controls.enableZoom = false;
   controls.minDistance = 1500;
   controls.maxDistance = 2550;
   controls.minPolarAngle = .95;
@@ -828,7 +830,7 @@ function startExperience() {
 function animate() {
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(),.04);
-  fanRotors.forEach((fan,index)=>{
+  if(!reduceMotion) fanRotors.forEach((fan,index)=>{
     fan.rotation.z += delta*(index===1?-8:7.2);
   });
   if(controls)controls.update();
