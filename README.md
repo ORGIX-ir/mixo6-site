@@ -1,25 +1,29 @@
-# MiXO 6 — personal gaming hub
+# MiXO 6 — Hamid's Hideout
 
-A multi-stage, full-viewport gaming profile for GitHub Pages.
+A personal full-screen gaming room built with Three.js, HTML and CSS for GitHub Pages.
 
-## Files
-- `index.html` — all page sections and semantic UI
-- `styles.css` — responsive visual system, motion, and layout
-- `script.js` — stage navigation, game selectors, music embeds, rating, and 3D motherboard
+## Features
+- Procedural 3D gaming room with a large day/night window, neon trims, desk, monitor, RGB PC, triple spinning GPU fans, speakers, headphones, microphone, controller and gaming chair.
+- Clickable room objects open dedicated full-screen sections.
+- Stage navigation by mouse wheel, swipe, keyboard arrows and the bottom navigation bar.
+- PC Core hardware panel with the supplied RTX 4070 Ti / Intel Core i5-14600KF / 64 GB DDR5 specifications.
+- Game vault with equal-sized Steam cover artwork.
+- Sound Room with Apple Music, Spotify and SoundCloud embeds. Frazi Boi opens the artist catalogue because a verified direct track embed was not available.
+- Optional visitor name and rating are saved locally in the visitor's browser only.
+- Responsive layout, reduced-motion support and a fallback notice when WebGL is unavailable.
 
-## 3D hardware scene
-The PC CORE scene is built procedurally with Three.js, loaded from jsDelivr at runtime. It includes a layered PCB, CPU socket, VRM heatsinks, four DDR5 DIMMs, NVMe module, chipset, PCIe slot, sleeved power cables, moving circuit-light packets, and a triple-fan RTX 4070 Ti-style card. The three GPU fan rotors spin continuously. Hover or tap components to update the inspector; drag with a mouse to orbit the board.
+## Run locally
+Use a local static server such as VS Code Live Server. ES modules and import maps may not work correctly when opening the page directly with a `file://` URL.
 
-If WebGL or the Three.js CDN is unavailable, the original interactive SVG motherboard remains as a fallback. No build step is required.
-
-## Publish on GitHub Pages
-1. Put `index.html`, `styles.css`, `script.js`, and this README in the repository root.
-2. In **Settings → Pages**, choose **Deploy from a branch**, `main`, and `/(root)`.
-3. Open the published URL.
+## Publish with GitHub Pages
+1. Keep `index.html`, `styles.css`, `app.js` and this README in the repository root.
+2. Open **Settings → Pages**.
+3. Choose **Deploy from a branch**, select `main`, and choose `/(root)`.
+4. Save, wait for the Pages deployment, then open the published URL.
 
 ## Notes
-- The full-screen sections advance one viewport per wheel gesture, swipe, or keyboard navigation.
-- The optional callsign and rating are saved only in the visitor's browser (`localStorage`); no server receives them.
-- Music playback is provided by the music platforms' own embedded players. Account, region, and preview rules belong to those providers.
-- Game artwork and the music embeds are loaded from third-party services.
-- The motherboard shown is a visual composition based on the supplied component specs, not a claim about a specific motherboard model.
+- Three.js is pinned to version 0.169.0 through jsDelivr.
+- Music account, preview and regional playback restrictions are controlled by each music provider.
+- Game artwork is loaded from Steam's public CDN.
+- No tracking scripts or server-side data collection are included.
+- The room is procedural 3D geometry, not a scan of a specific physical room or motherboard.
