@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a12">
+<meta name="description" content="MiXO 6 — Hamid's interactive gaming hideout">
+<title>MiXO 6 — Hamid's Hideout</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<main id="experience">
+<canvas id="room-canvas" aria-label="Interactive 3D gaming room. Click objects to open their sections."></canvas>
+<header class="top-hud">
+<button class="brand-mark" id="home-button" aria-label="Return to room">
+<span class="brand-name">MiXO <b>6</b></span><span class="brand-sub">HAMID'S HIDEOUT <i>/ اتاق بازی</i></span>
+</button>
+<div class="day-night"><button class="mode-btn is-active" id="day-mode">☼ DAY</button><button class="mode-btn" id="night-mode">☾ NIGHT</button></div>
+</header>
+<div class="room-hint" id="room-hint"><span class="hint-dot"></span><span id="hint-copy">CLICK AN OBJECT TO EXPLORE / روی وسایل کلیک کن</span></div>
+<nav class="bottom-nav" aria-label="Room sections">
+<button data-stage="0" class="nav-chip is-active"><span>00</span> ROOM</button>
+<button data-stage="1" class="nav-chip"><span>01</span> GAMES</button>
+<button data-stage="2" class="nav-chip"><span>02</span> PC CORE</button>
+<button data-stage="3" class="nav-chip"><span>03</span> SOUND</button>
+<button data-stage="4" class="nav-chip"><span>04</span> PLAYER</button>
+<button data-stage="5" class="nav-chip"><span>05</span> WORKSHOP</button>
+</nav>
+<div class="stage-indicator"><strong id="stage-number">01</strong><span>/ 06</span><small id="stage-name">THE ROOM</small></div>
+<div class="scroll-cue"><span class="scroll-wheel"></span><span>SCROLL TO MOVE / اسکرول کن</span></div>
+
+<section class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+<div class="welcome-grid"></div><div class="welcome-card">
+<div class="eyebrow">PERSONAL GAME SPACE // 06</div>
+<h1 id="welcome-title">MiXO <em>6</em></h1>
+<p class="welcome-sub">HAMID'S HIDEOUT <span>— NO SLEEP CLUB</span></p>
+<p class="welcome-fa" dir="rtl">اتاق خودمه. قوانین خودمه.</p>
+<label class="name-label" for="visitor-name">WHAT SHOULD I CALL YOU? <span>/ اختیاری</span></label>
+<input id="visitor-name" maxlength="24" autocomplete="nickname" placeholder="Your name (optional)">
+<div class="welcome-actions">
+<button class="main-action" id="start-button">START THE ROOM <b>↗</b></button>
+<button class="ghost-action" id="rate-shortcut">RATE THIS SPACE ☆</button>
+</div>
+<div class="welcome-foot">EXPLORE <i>·</i> INTERACT <i>·</i> REPEAT</div>
+</div></section>
+
+<section class="detail-panel" id="detail-panel" aria-hidden="true">
+<div class="panel-top"><div><span class="panel-kicker" id="panel-kicker">OBJECT 01 // DISPLAY</span><div class="panel-brand">MiXO 6 <span>· PERSONAL SPACE</span></div></div><button class="back-button" id="back-button">← BACK TO ROOM</button></div>
+<div class="panel-heading"><h2 id="panel-title">GAME <em>VAULT</em></h2><p id="panel-subtitle">THE GAMES I KEEP COMING BACK TO.</p></div>
+<div class="panel-content" id="panel-content"></div>
+<div class="panel-footer"><span id="panel-footnote">NO MISSIONS. JUST MY WORLD.</span><span class="footer-mark">06 / MiXO</span></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="webgl-fallback" id="webgl-fallback" hidden><div class="fallback-card"><span class="eyebrow">MiXO 6 / FALLBACK MODE</span><h2>3D is unavailable on this device.</h2><p>The interactive panels still work. Enable WebGL or try another browser to see the full room.</p></div></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
