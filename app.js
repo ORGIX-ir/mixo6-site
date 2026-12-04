@@ -72,6 +72,16 @@ let sunObject;
 let moonObject;
 let fanRotors = [];
 let circuitPackets = [];
+let ceilingLights = [];
+let cameraTransition = null;
+let roomCameraPosition = null;
+let roomCameraTarget = null;
+let rackRotation = -Math.PI/2;
+let rackTilt = -0.08;
+let rackDragging = false;
+let rackDragStart = null;
+let rackDragMoved = 0;
+let rackSuppressClick = false;
 let hoverSection = '';
 const clock = new THREE.Clock();
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -218,6 +228,37 @@ function makeWindowTexture(isNight) {
   return texture;
 }
 
+function makeCeilingLights() {
+  const fixtureFrame = material('#202433',0.28,0.62);
+  const diffuser = material('#fff0ed',0.24,0.04,'#ff4059',2.7);
+  [-520,0,520].forEach((x,index)=>{
+    addBox(scene,'Ceiling lamp frame '+(index+1),[225,18,112],[x,887,95],fixtureFrame);
+    addBox(scene,'Ceiling lamp diffuser '+(index+1),[196,5,84],[x,875,95],diffuser,{castShadow:false});
+    addBox(scene,'Ceiling lamp red trim '+(index+1),[202,3,5],[x,871,140],pink,{castShadow:false});
+    const spot=new THREE.SpotLight('#ff5868',index===1?28:20,1250,Math.PI/4.5,0.68,1.35);
+    spot.position.set(x,858,95); spot.target.position.set(x,165,40); spot.castShadow=index===1;
+    if(spot.castShadow){spot.shadow.mapSize.set(768,768);spot.shadow.camera.near=10;spot.shadow.camera.far=1350;spot.shadow.bias=-0.00018;spot.shadow.normalBias=0.025;}
+    scene.add(spot); scene.add(spot.target); ceilingLights.push(spot);
+    const bounce=new THREE.PointLight('#ff435c',index===1?3.2:2.1,680,1.75); bounce.position.set(x,850,90); scene.add(bounce); ceilingLights.push(bounce);
+  });
+}
+
+function transitionCamera(position,target,duration=850,onComplete=null) {
+  if(!camera||!controls){if(onComplete)onComplete();return;}
+  controls.enabled=false;
+  cameraTransition={fromPosition:camera.position.clone(),toPosition:position.clone(),fromTarget:controls.target.clone(),toTarget:target.clone(),started:performance.now(),duration,onComplete};
+}
+
+function animateProfileCounters() {
+  panelContent.querySelectorAll('[data-count]').forEach(element=>{
+    const target=Number(element.dataset.count); if(!Number.isFinite(target))return;
+    if(reduceMotion){element.textContent=target.toLocaleString('en-US');return;}
+    const start=performance.now(),duration=1350;
+    function tick(now){const t=Math.min(1,(now-start)/duration);element.textContent=Math.round(target*(1-Math.pow(1-t,3))).toLocaleString('en-US');if(t<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);
+  });
+}
+
 function makeRoom() {
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(1700,1450),
@@ -232,6 +273,7 @@ function makeRoom() {
   addBox(scene,'Ceiling',[1700,28,1450],[0,920,0],material('#151522',.78,.12),{castShadow:false});
   addBox(scene,'Ceiling cyan line',[12,12,410],[680,865,-410],cyan,{castShadow:false});
   addBox(scene,'Ceiling pink line',[12,12,280],[-680,865,-410],pink,{castShadow:false});
+  makeCeilingLights();
 
   const windowGroup = clickable('Panoramic Window','profile',[-470,540,-668]);
   dayTexture = makeWindowTexture(false);
@@ -354,19 +396,36 @@ function makeComputer() {
   addBox(board,'CPU socket frame',[82,82,13],[-70,92,-124],graphite);
   addBox(board,'CPU IHS',[62,62,7],[-70,92,-114],silver);
   addBox(board,'CPU die',[44,44,3],[-70,92,-109],material('#3c627f',.28,.4,'#163e67',.5));
+  addBox(board,'CPU socket retention arm',[7,76,6],[-111,92,-108],silver);
+  addBox(board,'CPU socket top clamp',[76,7,6],[-70,133,-108],silver);
+  addBox(board,'CPU socket bottom clamp',[76,7,6],[-70,51,-108],silver);
+  addBox(board,'CPU nameplate',[43,12,2],[-70,92,-105],material('#dce5ef',.25,.7));
   for(let i=0;i<8;i++) addBox(board,'VRM heatsink fin '+i,[5,84,18],[-135+i*10,95,-116],silver);
+  for(let i=0;i<6;i++) addBox(board,'VRM power stage '+i,[17,23,12],[-143+i*12,32,-119],material('#222d3b',.32,.68));
+  for(let i=0;i<4;i++) addCylinder(board,'Solid state capacitor '+i,9,9,19,[-140+i*18,-24,-118],material('#222735',.24,.55),20,[Math.PI/2,0,0]);
   for(let i=0;i<2;i++) {
     addBox(board,'DDR5 RAM module '+i,[18,128,14],[34+i*29,95,-119],graphite);
     addBox(board,'DDR5 RGB strip '+i,[10,112,3],[34+i*29,95,-110],i?pink:cyan,{castShadow:false});
   }
   addBox(board,'M2 NVMe module',[104,34,7],[-32,-32,-119],material('#343c4f',.4,.55));
+  addBox(board,'M2 NVMe thermal cover',[112,42,5],[-32,-32,-111],graphite);
+  addBox(board,'M2 NVMe label',[54,14,2],[-32,-32,-107],material('#a9b5c5',.25,.5));
+  addCylinder(board,'M2 anchor screw',4,4,5,[20,-32,-105],silver,16,[Math.PI/2,0,0]);
   addBox(board,'Chipset heatsink',[65,54,10],[74,-88,-119],silver);
+  addBox(board,'Chipset top plate',[49,38,3],[74,-88,-112],graphite);
+  addBox(board,'Chipset red accent',[27,3,2],[74,-88,-109],pink,{castShadow:false});
   addBox(board,'PCIe reinforced slot',[140,13,14],[-4,-148,-119],material('#2a3447',.3,.7));
+  addBox(board,'PCIe secondary slot',[110,8,10],[38,-184,-119],graphite);
   addBox(board,'PCIe gold contacts',[128,3,4],[-4,-156,-108],material('#d9b36b',.25,.84));
+  addBox(board,'Motherboard rear IO shroud',[38,75,27],[-130,-112,-122],material('#303a4b',.32,.62));
+  for(let i=0;i<5;i++) addBox(board,'PCB trace '+i,[3,88,2],[-92+i*12,-35,-108],i%2?pink:cyan,{castShadow:false});
   for(let i=0;i<12;i++) addBox(board,'Motherboard port '+i,[7,14,7],[-106+i*18,-188,-118],i%2?cyan:silver);
 
   addBox(pc,'GPU shroud',[244,118,92],[0,-116,-45],material('#171d2b',.3,.68));
   addBox(pc,'GPU backplate',[236,108,8],[0,-116,6],material('#232c3c',.25,.8));
+  addBox(pc,'GPU brand strip',[184,8,4],[0,-70,11],material('#ff415c',.26,.6,'#a20c2a',1.25),{castShadow:false});
+  addBox(pc,'GPU PCIe edge connector',[168,8,8],[0,-187,-86],material('#cfac64',.24,.82));
+  for(let i=0;i<6;i++) addBox(pc,'GPU backplate vent '+i,[5,34,2],[-90+i*36,-116,12],silver,{castShadow:false});
   for(let i=0;i<8;i++) addBox(pc,'GPU heat fin '+i,[5,95,24],[-92+i*26,-116,-5],silver);
 
   for(let i=0;i<3;i++) {
