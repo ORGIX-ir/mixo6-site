@@ -610,15 +610,16 @@ function initThree() {
   controls.dampingFactor = .06;
   controls.enablePan = false;
   controls.enableZoom = false;
-  controls.minDistance = 1500;
+  controls.minDistance = 900;
   controls.maxDistance = 2550;
   controls.minPolarAngle = .95;
   controls.maxPolarAngle = 1.45;
   controls.minAzimuthAngle = -.55;
   controls.maxAzimuthAngle = .55;
   controls.update();
+  roomCameraPosition=camera.position.clone();roomCameraTarget=controls.target.clone();
 
-  ambientLight = new THREE.HemisphereLight('#d8d6ff','#252033',1.1);
+  ambientLight = new THREE.HemisphereLight('#d8d6ff','#252033',1.35);
   scene.add(ambientLight);
   dayLight = new THREE.DirectionalLight('#fff0e0',1.8);
   dayLight.position.set(-520,1050,450);
@@ -708,7 +709,7 @@ function onPointerDown(event) {
   const intersections = raycaster.intersectObjects(scene.children,true);
   if(!intersections.length)return;
   const target = findClickable(intersections[0].object);
-  if(target)openSection(target.userData.section);
+  if(target)openSection(target.userData.section,target);
 }
 
 function setLighting(isNight) {
@@ -717,14 +718,16 @@ function setLighting(isNight) {
   $('night-mode').classList.toggle('is-active',isNight);
   scene.background.set(isNight?'#090d1d':'#161326');
   scene.fog.color.set(isNight?'#090d1d':'#161326');
-  ambientLight.intensity = isNight?.58:1.1;
-  dayLight.intensity = isNight?.18:1.8;
+  ambientLight.intensity = isNight?1.08:1.35;
+  dayLight.intensity = isNight?.72:2.25;
+  ceilingLights.forEach((light,index)=>{light.intensity=isNight?(index%2===0?28:3.3):(index%2===0?13:2.1)});
   windowGlow.color.set(isNight?'#637fe5':'#d88bbb');
   windowGlow.intensity = isNight?6.1:4.5;
   monitorGlow.intensity = isNight?5:3.3;
-  pcGlow.intensity = isNight?5.4:3.6;
-  deskGlow.intensity = isNight?4.6:3.2;
-  shelfGlow.intensity = isNight?4:2.5;
+  pcGlow.intensity = isNight?6.2:4.2;
+  pcGlow.color.set(isNight?'#ff3e58':'#e65f9f');
+  deskGlow.intensity = isNight?5.5:4.0;
+  shelfGlow.intensity = isNight?4.6:3.0;
   sunObject.visible = !isNight;
   moonObject.visible = isNight;
   windowMaterial.map = isNight?nightTexture:dayTexture;
@@ -749,18 +752,16 @@ function statsMarkup(items) {
 function visualMarkup(kind,label) {
   let art = '<div class="orb"></div>';
   if(kind==='pc') {
-    art = '<div class="rig-diagram"><div class="board-shape"><div class="board-cpu">RTX<br>4070 Ti</div><div class="board-ram"></div><div class="board-fans"><i class="board-fan"></i><i class="board-fan"></i></div></div></div>';
-  } else if(kind==='games') {
-    art = '<div class="orb"></div>';
-  } else if(kind==='audio') {
-    art = '<div class="vinyl"></div>';
-  } else if(kind==='keyboard') {
-    art = '<div class="keygrid">'+Array.from({length:4},()=>'<div class="keyrow">'+Array.from({length:10},()=>'<i class="keycap"></i>').join('')+'</div>').join('')+'</div>';
-  }
+    art = '<div class="pc-exploded"><div class="pc-motherboard"><div class="pc-io"></div><div class="pc-vrm">'+Array.from({length:6},()=>'<i></i>').join('')+'</div><div class="pc-cpu"><b>INTEL</b><small>i5-14600KF</small></div><div class="pc-ram">'+Array.from({length:2},()=>'<i></i>').join('')+'</div><div class="pc-m2"><b>NVMe</b></div><div class="pc-chipset">Z790</div><div class="pc-pcie"></div><div class="pc-gpu"><b>RTX 4070 Ti</b><div class="pc-fan-bank">'+Array.from({length:3},()=>'<i class="pc-fan-real"><i></i></i>').join('')+'</div></div><div class="pc-contacts"></div></div><div class="pc-part-label pc-cpu-label">CPU / 14TH GEN</div><div class="pc-part-label pc-ram-label">DDR5 / 6000 MHz</div><div class="pc-part-label pc-gpu-label">TRIPLE FAN GPU</div></div>';
+  } else if(kind==='games') art = '';
+  else if(kind==='project') art = '<div class="workshop-visual"><div class="gear-wheel gear-wheel-large">⚙</div><div class="gear-core">RTX<br>LAB</div><span class="gear-orbit"></span></div>';
+  else if(kind==='profile') art = '<div class="player-visual"><div class="player-emblem">M<span>6</span></div><div class="player-wave">'+Array.from({length:22},(_,i)=>'<i style="--h:'+(15+(i*19)%48)+'px"></i>').join('')+'</div><div class="player-online"><i></i> PLAYER ONLINE</div></div>';
+  else if(kind==='audio') art = '<div class="vinyl"></div>';
+  else if(kind==='keyboard') art = '<div class="keygrid">'+Array.from({length:4},()=>'<div class="keyrow">'+Array.from({length:10},()=>'<i class="keycap"></i>').join('')+'</div>').join('')+'</div>';
   return '<div class="panel-visual"><div class="panel-art">'+art+'</div><div class="visual-tag">'+label+'</div></div>';
 }
 
-function openSection(section) {
+function openSection(section,clickedTarget=null) {
   state.stage = Math.max(0,stages.indexOf(section));
   const titles = {
     games:['OBJECT 01 // MONITOR','GAME <em>VAULT</em>','THE GAMES I KEEP COMING BACK TO.','SELECTED / 08'],
@@ -783,7 +784,7 @@ function openSection(section) {
   let visual = '';
   if(section==='games') {
     main = gamesMarkup();
-    visual = visualMarkup('games','MULTI-GAME / LIBRARY');
+    visual = '';
   } else if(section==='pc') {
     main = '<div class="hardware-grid">'+statsMarkup([
       ['GPU','RTX 4070 Ti'],['CPU','i5-14600KF'],['MEMORY','64 GB DDR5'],
@@ -799,9 +800,7 @@ function openSection(section) {
       '</div><iframe class="music-embed" id="music-embed" title="Music player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
     visual = visualMarkup('audio','AUDIO / LIVE FREQUENCIES');
   } else if(section==='profile') {
-    main = statsMarkup([['CS2','15,000'],['RAINBOW SIX','GOLD'],['AVG PING','110–220 ms'],['STATUS','ONLINE']])+
-      '<div class="pill-row"><span class="pill">CS2</span><span class="pill">R6</span><span class="pill">RUST</span><span class="pill">BF6</span><span class="pill">GTA ONLINE</span></div>'+
-      '<div class="profile-links"><a href="https://steamcommunity.com/id/MIXO6/" target="_blank" rel="noopener">STEAM PROFILE ↗</a><a href="https://instagram.com/HAMID_MIXO" target="_blank" rel="noopener">INSTAGRAM ↗</a></div><div class="age-line">AGE: NONE OF YOUR BUSINESS.</div>';
+    main = '<div class="player-dashboard"><div class="player-metric hero-metric"><small>CS2 PREMIER RATING</small><strong data-count="15000">0</strong><div class="metric-meter"><i></i></div><span>COMPETITIVE / PREMIER</span></div><div class="player-metric gold-metric"><small>RAINBOW SIX</small><strong>GOLD</strong><span>RANK STATUS</span></div><div class="player-metric ping-metric"><small>AVERAGE PING</small><strong>110–220 <em>ms</em></strong><div class="ping-bars">'+Array.from({length:18},(_,i)=>'<i style="--i:'+i+';--h:'+((i%5)*3+7)+'px"></i>').join('')+'</div></div><div class="player-metric online-metric"><small>PLAYER STATUS</small><strong><i></i> ONLINE</strong><span>NO SLEEP CLUB</span></div></div><div class="pill-row"><span class="pill">CS2</span><span class="pill">R6</span><span class="pill">RUST</span><span class="pill">BF6</span><span class="pill">ARENA BREAKOUT</span><span class="pill">VICTORIA 3</span><span class="pill">GTA ONLINE</span></div><div class="profile-links"><a href="https://steamcommunity.com/id/MIXO6/" target="_blank" rel="noopener">STEAM PROFILE ↗</a><a href="https://instagram.com/HAMID_MIXO" target="_blank" rel="noopener">INSTAGRAM ↗</a></div><div class="age-line">AGE: NONE OF YOUR BUSINESS.</div>';
     visual = visualMarkup('profile','HAMID MIXO / ONLINE');
   } else if(section==='keyboard') {
     main = statsMarkup([['KEYBOARD','MECHANICAL'],['MOUSE','GAMING'],['INPUT','LOW LATENCY'],['SETUP','MiXO 6']]);
@@ -810,16 +809,27 @@ function openSection(section) {
     main = statsMarkup([['MODE','LOCKED IN'],['COMFORT','MAX'],['SESSION','NIGHT SHIFT'],['CLUB','NO SLEEP']]);
     visual = visualMarkup('chair','PLAYER STATION / READY');
   } else if(section==='project') {
-    main = '<div class="project-card"><span class="eyebrow">WORK IN PROGRESS / 01</span><h3>RTX GAME</h3><p>Current side project. Still building, still testing.</p><a href="https://rtx-game.rtx-game.workers.dev/" target="_blank" rel="noopener">OPEN PROJECT ↗</a></div>';
-    visual = visualMarkup('profile','BUILD / TEST / REPEAT');
+    main = '<div class="workshop-card"><div class="workshop-status"><span class="live-dot"></span> PROJECT STATUS / IN PROGRESS</div><div class="workshop-gear-scene"><div class="gear-wheel gear-wheel-main">⚙</div><div class="gear-wheel gear-wheel-small">⚙</div><div class="gear-core">RTX<br>GAME</div></div><h3 dir="rtl">کارگران مشغول کارند!</h3><p>این پروژه هنوز در حال ساخته‌شدن و آزمایش است. به‌زودی خبرهای بیشتری می‌رسد.</p><a class="project-cta" href="https://rtx-game.rtx-game.workers.dev/" target="_blank" rel="noopener"><span class="cta-gear">⚙</span><span>ورود به پروژه RTX GAME</span><b>↗</b></a><small class="workshop-foot">BUILD / TEST / IMPROVE — REPEAT</small></div>';
+    visual = visualMarkup('project','BUILD / TEST / REPEAT');
   } else if(section==='rate') {
     main = '<div class="project-card"><span class="eyebrow">YOUR SCORE</span><div id="rate-value" class="rating-value">— <small>/ 5</small></div><div class="rating-stars">'+[1,2,3,4,5].map(n=>'<button type="button" data-rating="'+n+'" aria-label="Rate '+n+' out of 5">★</button>').join('')+'</div><label class="name-label" for="rating-name">YOUR NAME <span>/ OPTIONAL</span></label><input id="rating-name" class="inline-input" maxlength="24" placeholder="Name (optional)"><button class="main-action" id="submit-rating">SUBMIT RATING ↗</button><p class="panel-subnote" id="rating-note">Saved only in this browser.</p></div>';
     visual = visualMarkup('profile','SIDE QUEST / FEEDBACK');
   }
 
   panelContent.innerHTML = '<div class="panel-main">'+main+'</div>'+visual;
-  panel.classList.add('is-open');
+  panel.classList.remove('is-open');
+  panel.classList.add('is-preparing');
   panel.setAttribute('aria-hidden','false');
+  const revealPanel=()=>{panel.classList.remove('is-preparing');panel.classList.add('is-open');};
+  if(clickedTarget&&camera&&controls){
+    const focus=clickedTarget.getWorldPosition(new THREE.Vector3());
+    const offsets={games:480,pc:0,audio:390,profile:300,keyboard:325,chair:355,project:700};
+    focus.y+=offsets[section]??300;
+    const direction=camera.position.clone().sub(controls.target).normalize();
+    const approach=focus.clone().add(direction.multiplyScalar(1120));
+    transitionCamera(approach,focus,880,revealPanel);
+  } else revealPanel();
+  if(section==='profile') animateProfileCounters();
   $('stage-number').textContent = String(state.stage+1).padStart(2,'0');
   $('stage-name').textContent = stageLabels[state.stage] || 'THE ROOM';
   document.querySelectorAll('.nav-chip').forEach(button=>button.classList.toggle('is-active',Number(button.dataset.stage)===state.stage));
@@ -827,6 +837,24 @@ function openSection(section) {
 }
 
 function wirePanel() {
+  const rackStage=$('game-rack-stage');
+  const rack=$('game-rack');
+  if(rackStage&&rack){
+    rackStage.addEventListener('pointerdown',event=>{
+      rackDragging=true;rackDragMoved=0;rackDragStart={x:event.clientX,y:event.clientY,rotation:rackRotation,tilt:rackTilt};
+      rackStage.classList.add('is-dragging');rackStage.setPointerCapture?.(event.pointerId);
+    });
+    rackStage.addEventListener('pointermove',event=>{
+      if(!rackDragging||!rackDragStart)return;
+      const dx=event.clientX-rackDragStart.x,dy=event.clientY-rackDragStart.y;
+      rackDragMoved=Math.max(rackDragMoved,Math.abs(dx)+Math.abs(dy));
+      rackRotation=rackDragStart.rotation+dx*.008;rackTilt=Math.max(-.35,Math.min(.22,rackDragStart.tilt-dy*.0025));
+      rack.style.transform='translate(-50%,-50%) rotateX('+rackTilt+'rad) rotateY('+rackRotation+'rad)';
+    });
+    const releaseRack=()=>{if(!rackDragging)return;rackDragging=false;rackSuppressClick=rackDragMoved>8;rackStage.classList.remove('is-dragging');};
+    rackStage.addEventListener('pointerup',releaseRack);rackStage.addEventListener('pointercancel',releaseRack);
+    rackStage.addEventListener('click',event=>{if(rackSuppressClick){event.preventDefault();event.stopPropagation();rackSuppressClick=false;}},true);
+  }
   panelContent.querySelectorAll('[data-music]').forEach(button=>{
     button.addEventListener('click',()=>{
       const track = music[button.dataset.music];
@@ -857,8 +885,10 @@ function wirePanel() {
 }
 
 function closePanel() {
-  panel.classList.remove('is-open');
+  panel.classList.remove('is-open','is-preparing');
   panel.setAttribute('aria-hidden','true');
+  cameraTransition=null;
+  if(camera&&controls&&roomCameraPosition&&roomCameraTarget) transitionCamera(roomCameraPosition,roomCameraTarget,720,()=>{controls.enabled=true;});
   state.stage = 0;
   $('stage-number').textContent = '01';
   $('stage-name').textContent = 'THE ROOM';
@@ -891,6 +921,13 @@ function animate() {
   if(!reduceMotion) fanRotors.forEach((fan,index)=>{
     fan.rotation.z += delta*(index===1?-8:7.2);
   });
+  if(cameraTransition&&camera&&controls){
+    const move=cameraTransition;const t=Math.min(1,(performance.now()-move.started)/move.duration);const eased=t*t*(3-2*t);
+    camera.position.lerpVectors(move.fromPosition,move.toPosition,eased);controls.target.lerpVectors(move.fromTarget,move.toTarget,eased);
+    if(t>=1){cameraTransition=null;controls.enabled=true;if(move.onComplete)move.onComplete();}
+  }
+  const rack=$('game-rack');
+  if(rack){if(!rackDragging&&!reduceMotion&&panel.classList.contains('is-open'))rackRotation+=delta*.12;rack.style.transform='translate(-50%,-50%) rotateX('+rackTilt+'rad) rotateY('+rackRotation+'rad)';}
   if(controls)controls.update();
   if(renderer&&scene&&camera)renderer.render(scene,camera);
 }
@@ -978,15 +1015,16 @@ function boot() {
   controls.enableDamping = true;
   controls.dampingFactor = .06;
   controls.enablePan = false;
-  controls.minDistance = 1500;
+  controls.minDistance = 900;
   controls.maxDistance = 2550;
   controls.minPolarAngle = .95;
   controls.maxPolarAngle = 1.45;
   controls.minAzimuthAngle = -.55;
   controls.maxAzimuthAngle = .55;
   controls.update();
+  roomCameraPosition=camera.position.clone();roomCameraTarget=controls.target.clone();
 
-  ambientLight = new THREE.HemisphereLight('#d8d6ff','#252033',1.1);
+  ambientLight = new THREE.HemisphereLight('#d8d6ff','#252033',1.35);
   scene.add(ambientLight);
   dayLight = new THREE.DirectionalLight('#fff0e0',1.8);
   dayLight.position.set(-520,1050,450);
