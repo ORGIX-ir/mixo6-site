@@ -186,3 +186,5 @@
   .gear-wheel-main,.gear-wheel-small,.cta-gear,.player-wave i,.metric-meter i,.ping-bars i{animation:none!important}
   .game-rack{transition:none!important}
 }
+
+.ping-bars i{height:var(--h);}
