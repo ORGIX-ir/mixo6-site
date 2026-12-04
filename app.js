@@ -674,14 +674,13 @@ function setLighting(isNight) {
 }
 
 function gamesMarkup() {
-  return '<div class="game-grid">'+games.map((game,index)=>{
+  const cards = games.map((game,index)=>{
     const cover = game.app ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/'+game.app+'/header.jpg' : '';
-    const artwork = cover
-      ? '<img src="'+cover+'" alt="'+game.name+' cover" loading="lazy" onerror="this.style.display=\'none\'">'
-      : '<div class="game-placeholder">+</div>';
-    const link = game.app ? 'https://store.steampowered.com/app/'+game.app+'/' : '#';
-    return '<a class="game-card" href="'+link+'" '+(game.app?'target="_blank" rel="noopener"':'')+'>'+artwork+'<small>GAME / 0'+(index+1)+' · '+game.tag+'</small><b>'+game.name+'</b></a>';
-  }).join('')+'</div>';
+    const artwork = cover ? '<img src="'+cover+'" alt="'+game.name+' cover" loading="lazy">' : '<div class="game-placeholder">+</div>';
+    const link = game.app ? 'https://store.steampowered.com/app/'+game.app+'/' : 'https://store.steampowered.com/';
+    return '<a class="rack-card" style="--angle:'+(index*45)+'deg" href="'+link+'" target="_blank" rel="noopener">'+artwork+'<span class="rack-number">0'+(index+1)+'</span><span class="rack-title">'+game.name+'</span><small>'+game.tag+'</small></a>';
+  }).join('');
+  return '<div class="rack-intro"><span class="eyebrow">GAME VAULT / 08 TITLES</span><p>DRAG TO ROTATE THE COLLECTION / با ماوس بچرخون</p></div><div class="game-rack-stage" id="game-rack-stage"><div class="rack-glow"></div><div class="game-rack" id="game-rack">'+cards+'</div><div class="rack-floor"></div></div><div class="rack-foot"><span>MiXO 6 · ROTATING GAME DISPLAY</span><span>CLICK A COVER TO OPEN STEAM ↗</span></div>';
 }
 
 function statsMarkup(items) {
