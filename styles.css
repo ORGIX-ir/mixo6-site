@@ -42,3 +42,147 @@
 .rating-value small{font-size:13px;color:var(--muted)}
 .panel-subnote{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.5}
 @media(max-width:760px){.vinyl{width:165px}.keycap{height:16px}.chair-art{transform:scale(.88)}}
+
+
+/* MiXO 6: blood-red hardware accent system */
+:root{
+  --cyan:#ff4d61;
+  --pink:#ff8b70;
+  --red:#ff294f;
+  --line:rgba(255,77,97,.36);
+  --violet:#8959ac;
+}
+.brand-name b,.brand-sub i,.welcome-card h1 em,.panel-heading h2 em,.eyebrow,.panel-kicker,
+.stage-indicator strong,.footer-mark,.hint-dot{color:var(--cyan)}
+.hint-dot{background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.mode-btn:hover,.mode-btn.is-active,.nav-chip:hover,.nav-chip.is-active,
+.back-button:hover,.game-card:hover{border-color:var(--cyan);color:var(--cyan)}
+.main-action{background:linear-gradient(110deg,#ff435d,#ff946e);color:#16080e;box-shadow:0 0 28px #ff405944}
+.ghost-action:hover,.profile-links a:hover,.project-card a:hover{border-color:var(--cyan);color:var(--cyan)}
+.detail-panel{background:radial-gradient(circle at 78% 30%,rgba(180,35,65,.2),transparent 38%),linear-gradient(140deg,rgba(9,9,17,.99),rgba(27,14,28,.99) 54%,rgba(8,10,19,.99))}
+.detail-panel.is-preparing{opacity:0;visibility:hidden;transform:scale(1.14);filter:blur(14px);pointer-events:none}
+.detail-panel.is-open{opacity:1;visibility:visible;transform:scale(1);filter:blur(0);transition:opacity .42s ease,transform .52s cubic-bezier(.16,1,.3,1),filter .42s,visibility .42s}
+.panel-visual{background:radial-gradient(circle at center,rgba(255,53,79,.16),rgba(8,10,24,.35))}
+.panel-visual:after{background:linear-gradient(transparent 49%,rgba(255,77,97,.07) 50%,transparent 51%),linear-gradient(90deg,transparent 49%,rgba(255,77,97,.05) 50%,transparent 51%)}
+.game-card small{color:#ffd0d5}
+.track-row button,.track-row a,.profile-links a,.project-card a{color:var(--cyan);border-color:var(--line)}
+.rating-value{color:var(--cyan)}
+.pill{border-color:rgba(255,77,97,.34);background:#ff4d6112}
+.toast{border-color:var(--line)}
+
+/* Real 3D rotating game rack */
+.panel-content.single{display:block}
+.panel-content.single .panel-main{width:100%;max-height:100%;overflow:visible;padding:0}
+.rack-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:4px 4px 13px}
+.rack-intro p{margin:0;color:#d4c3ce;font:700 9px ui-monospace,monospace;letter-spacing:.1em}
+.game-rack-stage{position:relative;height:min(470px,57vh);min-height:320px;perspective:1450px;overflow:hidden;border:1px solid rgba(255,77,97,.22);background:radial-gradient(ellipse at 50% 48%,rgba(255,57,79,.17),transparent 42%),linear-gradient(180deg,#12111b,#090b13);cursor:grab;touch-action:pan-y;user-select:none}
+.game-rack-stage.is-dragging{cursor:grabbing}
+.game-rack-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,77,97,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,77,97,.05) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent);pointer-events:none}
+.rack-glow{position:absolute;left:50%;top:52%;width:540px;height:280px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,57,80,.2),transparent 68%);filter:blur(18px);pointer-events:none}
+.game-rack{position:absolute;left:50%;top:47%;width:270px;height:190px;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(-.08rad) rotateY(-1.57rad);will-change:transform}
+.rack-card{position:absolute;left:50%;top:50%;width:270px;height:190px;margin:-95px 0 0 -135px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:15px 15px 14px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(145deg,#272536,#0d101b);border:1px solid rgba(255,77,97,.62);box-shadow:0 18px 42px #000b,0 0 25px #ff435522;backface-visibility:hidden;transform:rotateY(var(--angle)) translateZ(340px);transition:border-color .25s,box-shadow .25s}
+.rack-card:hover{border-color:#ff9b86;box-shadow:0 20px 50px #000d,0 0 32px #ff405955}
+.rack-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(6,7,13,.97));pointer-events:none}
+.rack-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .3s,transform .45s}
+.rack-card:hover img{opacity:1;transform:scale(1.06)}
+.rack-number,.rack-title,.rack-card small{position:relative;z-index:2;text-shadow:0 2px 8px #000}
+.rack-number{font:800 9px ui-monospace,monospace;color:#ff9eaa;letter-spacing:.18em}
+.rack-title{font-size:15px;font-weight:950;line-height:1.04;max-width:95%}
+.rack-card small{font:700 8px ui-monospace,monospace;letter-spacing:.12em;color:#e8c1c6}
+.rack-floor{position:absolute;left:50%;bottom:-98px;width:560px;height:180px;transform:translateX(-50%) rotateX(74deg);border-radius:50%;border:1px solid rgba(255,77,97,.45);box-shadow:0 0 45px #ff344d18,inset 0 0 28px #ff344d15;pointer-events:none}
+.rack-foot{display:flex;justify-content:space-between;gap:12px;padding:11px 4px 0;color:#a99aa9;font:700 8px ui-monospace,monospace;letter-spacing:.12em}
+
+/* PC core: visual component map with recognisable hardware */
+.pc-exploded{position:relative;width:min(100%,520px);height:300px;display:grid;place-items:center;perspective:900px}
+.pc-motherboard{position:relative;width:78%;height:230px;transform:rotateX(8deg) rotateZ(-7deg);transform-style:preserve-3d;border:5px solid #49515f;border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0 21px,#d2ac4b15 22px 23px),repeating-linear-gradient(0deg,#172e2b 0 18px,#5ce1c32a 19px 20px);box-shadow:16px 20px 35px #000b,inset 0 0 34px #060b10}
+.pc-motherboard:before{content:"";position:absolute;inset:9px;border:1px solid #e0b15a55;pointer-events:none}
+.pc-io{position:absolute;left:-18px;top:24px;width:15px;height:130px;background:repeating-linear-gradient(0deg,#747f8d 0 12px,#141925 13px 20px);border:2px solid #aeb8c5}
+.pc-vrm{position:absolute;left:20%;top:14%;display:flex;gap:4px}
+.pc-vrm i{width:12px;height:29px;background:linear-gradient(90deg,#121822,#6f7781,#252a32);border:1px solid #929aa5;box-shadow:0 3px 4px #000}
+.pc-cpu{position:absolute;left:35%;top:23%;width:78px;height:70px;display:grid;place-content:center;gap:5px;text-align:center;border:4px solid #9faab5;background:linear-gradient(145deg,#c8cbd0,#586370 45%,#202a34);box-shadow:0 0 0 5px #222a34,0 9px 14px #0009;color:#151c27;font:900 10px ui-monospace,monospace}
+.pc-cpu small{font-size:8px}
+.pc-ram{position:absolute;right:13%;top:11%;display:flex;gap:8px}
+.pc-ram i{height:93px;width:15px;border:2px solid #85919d;background:linear-gradient(90deg,#111c2c,#49576a,#171d2a);box-shadow:0 0 10px #ff4d6133}
+.pc-ram i:after{content:"";display:block;width:100%;height:12px;margin-top:3px;background:#ff4d61;box-shadow:0 0 11px #ff4d61}
+.pc-m2{position:absolute;left:17%;top:60%;width:85px;height:20px;border:2px solid #8593a2;background:linear-gradient(90deg,#161a25,#576476);color:#ffb5bd;font:800 7px ui-monospace,monospace;text-align:center;padding-top:4px}
+.pc-chipset{position:absolute;right:17%;bottom:16%;width:44px;height:36px;display:grid;place-items:center;background:linear-gradient(145deg,#9aa5b1,#343e4a);border:3px solid #18232c;color:#17212c;font:900 8px ui-monospace,monospace}
+.pc-pcie{position:absolute;left:12%;right:12%;bottom:8%;height:8px;background:linear-gradient(#c9a458 0 35%,#1d2430 40%);border:1px solid #c9a458}
+.pc-gpu{position:absolute;left:12%;right:9%;bottom:-40px;height:58px;background:linear-gradient(100deg,#191f2a,#354050 55%,#111722);border:2px solid #657181;box-shadow:0 12px 20px #000a;display:flex;align-items:center;justify-content:space-between;padding:0 11px;color:#ff6b7b;font:900 8px ui-monospace,monospace}
+.pc-fan-bank{display:flex;gap:8px}
+.pc-fan-real{width:34px;height:34px;border:3px solid #ff4d61;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 12px #ff405933;animation:spin 4s linear infinite}
+.pc-fan-real:nth-child(2){border-color:#ff9b71;animation-duration:3.3s}
+.pc-fan-real i{width:12px;height:12px;border-radius:50%;background:#aeb8c4;box-shadow:0 0 0 4px #252f3d}
+.pc-contacts{position:absolute;right:4%;bottom:5%;width:48px;height:4px;background:repeating-linear-gradient(90deg,#e1bc66 0 4px,transparent 4px 7px)}
+.pc-part-label{position:absolute;padding:5px 8px;border:1px solid rgba(255,77,97,.38);background:#11131ee8;color:#ffc1c8;font:800 7px ui-monospace,monospace;letter-spacing:.12em}
+.pc-cpu-label{left:1%;top:19%}.pc-ram-label{right:1%;top:9%}.pc-gpu-label{right:2%;bottom:2%}
+
+/* PLAYER FILE: motion-led stat dashboard */
+.player-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.player-metric{position:relative;min-height:118px;padding:15px;border:1px solid rgba(255,77,97,.28);background:linear-gradient(145deg,rgba(49,26,38,.78),rgba(12,14,25,.92));overflow:hidden}
+.player-metric:after{content:"";position:absolute;right:-30px;bottom:-38px;width:96px;height:96px;border:1px solid rgba(255,77,97,.2);transform:rotate(45deg)}
+.player-metric small{display:block;color:#bbaab6;font:800 8px ui-monospace,monospace;letter-spacing:.14em}
+.player-metric strong{display:block;margin-top:9px;font-size:clamp(23px,3vw,34px);line-height:1;color:#fff}
+.player-metric strong em{font-size:11px;color:#ff9eaa;font-style:normal}
+.player-metric span{display:block;margin-top:9px;color:#a99ba9;font:700 7px ui-monospace,monospace;letter-spacing:.13em}
+.hero-metric strong{color:#ff6677;text-shadow:0 0 22px #ff3c5833}
+.metric-meter{height:4px;margin-top:11px;background:#ffffff16;border-radius:8px;overflow:hidden}
+.metric-meter i{display:block;width:78%;height:100%;background:linear-gradient(90deg,#ff344f,#ffae7a);box-shadow:0 0 12px #ff485e;transform-origin:left;animation:meterIn 1.4s ease both}
+@keyframes meterIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gold-metric strong{color:#eac16e;letter-spacing:.08em}
+.ping-bars{display:flex;align-items:flex-end;gap:3px;height:24px;margin-top:9px}
+.ping-bars i{display:block;flex:1;height:calc(7px + mod(var(--i),5)*3px);height:calc(7px + (var(--i) % 5)*3px);background:linear-gradient(#ff9c6e,#ff405c);opacity:.85;animation:pingPulse .8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-45ms)}
+@keyframes pingPulse{to{height:8px;opacity:.48}}
+.online-metric strong{display:flex;align-items:center;gap:8px;color:#ff7f8d;font-size:22px}
+.online-metric strong i,.live-dot{width:8px;height:8px;border-radius:50%;background:#ff435d;box-shadow:0 0 14px #ff435d;animation:statusPulse 1.5s infinite}
+@keyframes statusPulse{50%{opacity:.35;box-shadow:0 0 3px #ff435d}}
+.player-visual{width:100%;height:100%;min-height:260px;display:grid;place-content:center;justify-items:center;gap:18px}
+.player-emblem{font-size:78px;font-weight:1000;letter-spacing:-.1em;color:#fff;text-shadow:0 0 30px #ff3953}
+.player-emblem span{color:#ff526b}
+.player-wave{display:flex;align-items:center;gap:4px;height:60px}
+.player-wave i{width:4px;height:var(--h);background:linear-gradient(#ffae81,#ff3c59);border-radius:6px;animation:waveDance .8s ease-in-out infinite alternate;animation-delay:calc(var(--h)*-9ms)}
+@keyframes waveDance{to{transform:scaleY(.28);opacity:.6}}
+.player-online{display:flex;align-items:center;gap:8px;color:#eabdc5;font:800 8px ui-monospace,monospace;letter-spacing:.2em}
+.player-online i{width:7px;height:7px;border-radius:50%;background:#ff455e;box-shadow:0 0 12px #ff455e}
+
+/* RTX GAME workshop: animated gears and a live CTA */
+.workshop-card{position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid rgba(255,77,97,.36);background:radial-gradient(circle at 50% 35%,#3b1a2a,#11121e 68%);text-align:center}
+.workshop-status{display:flex;align-items:center;justify-content:center;gap:9px;color:#ff9ba7;font:800 8px ui-monospace,monospace;letter-spacing:.16em}
+.workshop-gear-scene{position:relative;width:190px;height:170px;margin:12px auto 4px;display:grid;place-items:center}
+.gear-wheel{position:absolute;display:grid;place-items:center;color:#ff5068;text-shadow:0 0 25px #ff314f88;line-height:1}
+.gear-wheel-main{font-size:144px;animation:gearWork 3.2s ease-in-out infinite alternate}
+.gear-wheel-small{font-size:70px;right:-3px;bottom:2px;color:#ff9b76;animation:gearWorkReverse 2.4s ease-in-out infinite alternate}
+.gear-core{position:relative;z-index:1;display:grid;place-content:center;width:58px;height:58px;border:1px solid #ff7b8d;border-radius:50%;background:#17131d;color:#fff;font:900 10px/1.1 ui-monospace,monospace;box-shadow:0 0 22px #ff3d5a44}
+@keyframes gearWork{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes gearWorkReverse{from{transform:rotate(30deg)}to{transform:rotate(-30deg)}}
+.workshop-card h3{margin:4px 0 10px;color:#fff;font:900 24px Tahoma,Arial,sans-serif}
+.workshop-card p{max-width:520px;margin:0 auto 18px;color:#c5b4bf;font-size:12px;line-height:1.8}
+.project-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,420px);margin:0 auto;padding:15px 18px;overflow:hidden;border:1px solid #ff647b;background:linear-gradient(110deg,#a91435,#ff4a64 55%,#ff896d);color:#fff;text-decoration:none;font:900 11px Tahoma,Arial,sans-serif;box-shadow:0 0 26px #ff3e5b3b;transition:transform .25s,box-shadow .25s,filter .25s}
+.project-cta:hover{transform:translateY(-3px);box-shadow:0 10px 38px #ff344f5c;filter:brightness(1.12)}
+.project-cta b{font:900 17px ui-monospace,monospace}
+.cta-gear{font-size:22px;animation:gearCTA 1.6s ease-in-out infinite alternate}
+.project-cta:hover .cta-gear{animation-duration:.42s}
+@keyframes gearCTA{from{transform:rotate(-70deg)}to{transform:rotate(70deg)}}
+.workshop-foot{display:block;margin-top:18px;color:#927f8c;font:700 7px ui-monospace,monospace;letter-spacing:.21em}
+.workshop-visual{position:relative;width:230px;height:230px;display:grid;place-items:center;filter:drop-shadow(0 16px 26px #0009)}
+.gear-wheel-large{font-size:190px;animation:gearWork 3s ease-in-out infinite alternate}
+.gear-orbit{position:absolute;inset:13%;border:1px dashed #ff6c7f88;border-radius:50%;animation:record-spin 17s linear infinite}
+
+/* smoother click-to-focus transitions */
+#room-canvas{transition:filter .25s}
+#room-canvas:active{cursor:grabbing}
+@media(max-width:760px){
+  .rack-intro{align-items:flex-start;flex-direction:column;gap:6px}
+  .game-rack-stage{height:370px;min-height:340px}
+  .game-rack{transform:translate(-50%,-50%) scale(.78) rotateX(-.08rad) rotateY(-1.57rad)}
+  .rack-card{width:250px;height:176px;margin:-88px 0 0 -125px}
+  .rack-card{transform:rotateY(var(--angle)) translateZ(290px)}
+  .rack-foot{font-size:7px}
+  .pc-exploded{height:255px;transform:scale(.88)}
+  .player-dashboard{gap:7px}
+  .player-metric{padding:11px;min-height:105px}
+  .workshop-card h3{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gear-wheel-main,.gear-wheel-small,.cta-gear,.player-wave i,.metric-meter i,.ping-bars i{animation:none!important}
+  .game-rack{transition:none!important}
+}
