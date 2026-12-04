@@ -235,11 +235,11 @@ function makeCeilingLights() {
     addBox(scene,'Ceiling lamp frame '+(index+1),[225,18,112],[x,887,95],fixtureFrame);
     addBox(scene,'Ceiling lamp diffuser '+(index+1),[196,5,84],[x,875,95],diffuser,{castShadow:false});
     addBox(scene,'Ceiling lamp red trim '+(index+1),[202,3,5],[x,871,140],pink,{castShadow:false});
-    const spot=new THREE.SpotLight('#ff5868',index===1?28:20,1250,Math.PI/4.5,0.68,1.35);
+    const spot=new THREE.SpotLight('#ff5868',index===1?13:10,1250,Math.PI/4.5,0.68,1.35);
     spot.position.set(x,858,95); spot.target.position.set(x,165,40); spot.castShadow=index===1;
     if(spot.castShadow){spot.shadow.mapSize.set(768,768);spot.shadow.camera.near=10;spot.shadow.camera.far=1350;spot.shadow.bias=-0.00018;spot.shadow.normalBias=0.025;}
     scene.add(spot); scene.add(spot.target); ceilingLights.push(spot);
-    const bounce=new THREE.PointLight('#ff435c',index===1?3.2:2.1,680,1.75); bounce.position.set(x,850,90); scene.add(bounce); ceilingLights.push(bounce);
+    const bounce=new THREE.PointLight('#ff435c',index===1?2.2:1.6,680,1.75); bounce.position.set(x,850,90); scene.add(bounce); ceilingLights.push(bounce);
   });
 }
 
