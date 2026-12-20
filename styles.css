@@ -744,3 +744,78 @@ body.is-transitioning .topbar, body.is-transitioning .bottom-bar { pointer-event
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal-ready { opacity: 1; transform: none; }
 }
+
+
+/* Detailed motherboard illustration */
+.hardware-visual {
+  min-height: 390px;
+  padding: 17px 18px 13px;
+  background:
+    radial-gradient(ellipse at 48% 47%, rgba(84, 119, 232, .24), transparent 62%),
+    linear-gradient(145deg, rgba(27, 43, 94, .88), rgba(10, 18, 46, .96));
+}
+.hardware-visual:after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(126, 158, 255, .09);
+  border-radius: 16px;
+  pointer-events: none;
+}
+.hardware-visual-top { z-index: 3; }
+.motherboard-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  overflow: visible;
+  filter: drop-shadow(0 13px 22px rgba(0,0,0,.24));
+}
+.mb-board { transform-origin: 50% 50%; animation: board-hover 8s ease-in-out infinite; }
+.mb-cpu { transform-origin: 266px 168px; animation: cpu-breathe 5s ease-in-out infinite; }
+.mb-ram { transform-origin: 435px 180px; animation: ram-glint 6s ease-in-out infinite; }
+.mb-pcie { animation: pcie-glint 5.2s ease-in-out infinite; }
+.board-callout { opacity: .9; transition: opacity .25s ease; }
+.motherboard-svg:hover .board-callout { opacity: 1; }
+.callout-cpu { animation: callout-pulse 4.5s ease-in-out infinite; }
+.callout-ram { animation: callout-pulse 4.5s ease-in-out infinite .7s; }
+.callout-power { animation: callout-pulse 4.5s ease-in-out infinite 1.4s; }
+.callout-gpu { animation: callout-pulse 4.5s ease-in-out infinite 2.1s; }
+.callout-m2 { animation: callout-pulse 4.5s ease-in-out infinite 2.8s; }
+.board-legend {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: -2px 0 11px;
+  color: #a7b5da;
+  font-size: 9px;
+}
+.board-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.board-legend i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; }
+.legend-cpu { background: #b6a4ff; box-shadow: 0 0 9px #b6a4ff; }
+.legend-ram { background: #6de6e3; box-shadow: 0 0 9px #6de6e3; }
+.legend-pcie { background: #879cff; box-shadow: 0 0 9px #879cff; }
+.hardware-visual-caption { padding-top: 9px; border-top: 1px solid rgba(148, 169, 255, .12); font-size: 9px; }
+
+@keyframes board-hover { 0%,100% { transform: translateY(0) rotate(-.2deg); } 50% { transform: translateY(-3px) rotate(.2deg); } }
+@keyframes cpu-breathe { 0%,100% { filter: drop-shadow(0 0 0 rgba(132,157,255,0)); } 50% { filter: drop-shadow(0 0 9px rgba(132,157,255,.32)); } }
+@keyframes ram-glint { 0%,100% { opacity: .94; } 50% { opacity: 1; } }
+@keyframes pcie-glint { 0%,100% { opacity: .88; } 50% { opacity: 1; } }
+@keyframes callout-pulse { 0%,75%,100% { opacity: .78; } 82% { opacity: 1; } }
+
+@media (max-width: 900px) {
+  .hardware-visual { min-height: 365px; }
+  .motherboard-svg { max-height: 325px; }
+  .board-legend { gap: 10px; font-size: 8px; }
+}
+@media (max-width: 700px) {
+  .hardware-visual { min-height: 330px; padding: 13px 9px 10px; }
+  .motherboard-svg { max-height: 290px; }
+  .board-legend { gap: 7px; margin-bottom: 8px; font-size: 7px; }
+  .hardware-visual-caption { font-size: 8px; }
+}
