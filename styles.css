@@ -819,3 +819,15 @@ body.is-transitioning .topbar, body.is-transitioning .bottom-bar { pointer-event
   .board-legend { gap: 7px; margin-bottom: 8px; font-size: 7px; }
   .hardware-visual-caption { font-size: 8px; }
 }
+
+/* Let the detailed board use the full illustration area. */
+.hardware-visual .motherboard-svg {
+  max-height: 350px;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .hardware-visual .motherboard-svg { max-height: 325px; }
+}
+@media (max-width: 700px) {
+  .hardware-visual .motherboard-svg { max-height: 290px; }
+}
