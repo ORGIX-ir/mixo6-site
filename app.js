@@ -53,8 +53,8 @@
       const a=e.target.closest('[data-eye-link]');if(!a)return;
       e.preventDefault();
       const target=a.href;
-      window.open(target,'_blank','noopener,noreferrer');
       layer.classList.remove('is-showing');void layer.offsetWidth;layer.classList.add('is-showing');
+      window.setTimeout(()=>{window.location.assign(target)},reduced?0:1850);
       window.setTimeout(()=>layer.classList.remove('is-showing'),2500);
     });
   }
