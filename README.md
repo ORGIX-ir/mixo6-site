@@ -1,32 +1,23 @@
-# MiXO 6 — Hamid's Hideout
+# MiXO 6
 
-A personal full-screen gaming room built with Three.js, HTML and CSS for GitHub Pages.
+یه گوشه‌ی شخصی برای بازی، موزیک و ستاپ میکسو.
 
-## Features
-- Procedural 3D gaming room with a large day/night window, neon trims, desk, monitor, RGB PC, triple spinning GPU fans, speakers, headphones, microphone, controller and gaming chair.
-- Clickable room objects open dedicated full-screen sections.
-- Stage navigation by mouse wheel, swipe, keyboard arrows and the bottom navigation bar.
-- PC Core hardware panel with the supplied RTX 4070 Ti / Intel Core i5-14600KF / 64 GB DDR5 specifications.
-- Game vault with equal-sized Steam cover artwork.
-- Sound Room with Apple Music, Spotify and SoundCloud embeds. Frazi Boi opens the artist catalogue because a verified direct track embed was not available.
-- Optional visitor name and rating are saved locally in the visitor's browser only.
-- Responsive layout, reduced-motion support and a fallback notice when WebGL is unavailable.
+## بخش‌ها
+- صفحه‌ی اصلی با تصویرسازی اختصاصی SVG و حرکت‌های دوبعدی.
+- صفحه‌ی سیستم با پردازنده‌ی Core i5-13600KF، رم 32 GB DDR5 و RTX 4070 Ti.
+- فهرست بازی‌ها با لینک مستقیم به استیم.
+- پلیر SoundCloud با همان شش آهنگ انتخاب‌شده و ترتیب معکوس لینک‌های دریافتی.
+- نمای پلیر با بازه‌ی پینگ ۱۱۰ تا ۲۲۰ میلی‌ثانیه و نمودار نمایشی؛ این نمودار تست زنده‌ی شبکه نیست.
+- جابه‌جایی تمام‌صفحه بین بخش‌ها، پشتیبانی از موبایل و تنظیم کاهش حرکت.
 
-## Run locally
-Use a local static server such as VS Code Live Server. ES modules and import maps may not work correctly when opening the page directly with a `file://` URL.
+## اجرای محلی
+فایل‌ها را با یک وب‌سرور محلی مثل Live Server اجرا کن. باز کردن مستقیم index.html با file:// ممکن است محدودیت‌های مرورگر ایجاد کند.
 
-## Publish with GitHub Pages
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The included `.github/workflows/deploy.yml` workflow deploys the root files on every push to `main`.
-4. Watch the **Actions** tab for the deployment. The published address will be `https://orgix-ir.github.io/mixo6-site/`.
+## انتشار
+مخزن با GitHub Pages و workflow موجود در .github/workflows/deploy.yml منتشر می‌شود. با push روی شاخه‌ی main، انتشار به‌صورت خودکار انجام می‌شود.
 
-## Validation
-The `.github/workflows/validate.yml` workflow checks JavaScript syntax with Node.js and confirms the required site files exist.
-
-## Notes
-- Three.js is pinned to version 0.169.0 through jsDelivr.
-- Music account, preview and regional playback restrictions are controlled by each music provider.
-- Game artwork is loaded from Steam's public CDN.
-- No tracking scripts or server-side data collection are included.
-- The room is procedural 3D geometry, not a scan of a specific physical room or motherboard.
+## نکته‌ها
+- فونت Vazirmatn از Google Fonts بارگذاری می‌شود و فونت‌های سیستمی جایگزین آن هستند.
+- پخش موسیقی از پلیر رسمی SoundCloud انجام می‌شود؛ محدودیت‌های منطقه‌ای یا تنظیمات صاحب آهنگ ممکن است روی پخش اثر بگذارند.
+- تصاویر بازی‌ها از CDN استیم بارگذاری می‌شوند.
+- نام، فرم امتیازدهی و محتوای موزیک قبلی در این نسخه وجود ندارد.
