@@ -124,9 +124,7 @@
               <rect x="437" y="270" width="363" height="189" rx="5" fill="url(#monitor)"/>
               <path d="M437 400C479 373 517 412 560 378S641 312 686 348S758 408 800 337" fill="none" stroke="url(#neon)" stroke-width="5" filter="url(#glow)"/>
               <path d="M437 423C504 386 538 433 596 406S705 369 800 391" fill="none" stroke="#b5a7ff" stroke-opacity=".45" stroke-width="2"/>
-              <circle cx="626" cy="368" r="62" fill="none" stroke="#9aa9ef" stroke-opacity=".22" stroke-width="2"/>
-              <circle cx="626" cy="368" r="44" fill="none" stroke="#78e4e1" stroke-opacity=".38" stroke-width="2" stroke-dasharray="4 9"/>
-              <path d="M611 472V511M652 472V511M576 514H687" stroke="#7788ae" stroke-width="10" stroke-linecap="round"/>
+<path d="M611 472V511M652 472V511M576 514H687" stroke="#7788ae" stroke-width="10" stroke-linecap="round"/>
             </g>
 
             <!-- PC tower -->
@@ -170,7 +168,8 @@
           <button class="hotspot hs-games" data-go="games" aria-label="رف بازی‌ها"><span>بازی‌ها</span></button>
           <button class="hotspot hs-ping" data-go="ping" aria-label="نمایشگر پینگ"><span>پینگ</span></button>
           <button class="hotspot hs-links" data-go="links" aria-label="تابلوی لینک‌ها"><span>لینک‌ها</span></button>
-          <button class="hotspot hs-setup" data-go="setup" aria-label="سیستم کامپیوتر"><span>سیستم من</span></button>
+          <button class="hotspot hs-setup" data-go="setup" aria-label="مانیتور سیستم"><span>سیستم من</span></button>
+          <button class="hotspot hs-case" data-go="setup" aria-label="کیس کامپیوتر"><span>قطعات سیستم</span></button>
           <button class="hotspot hs-music" data-go="music" aria-label="گرامافون"><span>گرامافون</span></button>
         </div>
       </section>
@@ -223,28 +222,43 @@
       </section>
 
       <section class="screen music-screen" data-screen="music" aria-hidden="true">
-        <div class="section-top"><button class="back-room" data-go="home">↶ برگشت به اتاق</button><h2>موزیکِ <em>همیشه روشن</em></h2></div>
-        <div class="music-layout">
-          <div class="gramophone">
-            <div class="horn"><div class="horn-core"></div></div><div class="horn-neck"></div>
-            <div class="turntable"><div class="vinyl" id="vinyl"><div class="vinyl-label"><b>MiXO</b><i></i></div></div><div class="tone-arm"><i></i></div></div>
-            <div class="gramophone-base"><span>MiXO 6</span><i></i></div>
-          </div>
-          <div class="music-panel">
-            <div class="now-playing"><span>انتخاب آهنگ</span><h3 id="now-title">ADHD Remix</h3><p id="now-artist">die4saly</p></div>
-            <div class="disc-picker" id="disc-picker" aria-label="انتخاب دیسک">
-              <button class="disc is-selected" data-track="0" aria-label="ADHD Remix" aria-pressed="true"><i></i></button>
-              <button class="disc" data-track="1" aria-label="Vasam Ajib Bood" aria-pressed="false"><i></i></button>
-              <button class="disc" data-track="2" aria-label="Twentysix" aria-pressed="false"><i></i></button>
-              <button class="disc" data-track="3" aria-label="Do Be Shak" aria-pressed="false"><i></i></button>
-              <button class="disc" data-track="4" aria-label="Hysteric" aria-pressed="false"><i></i></button>
-              <button class="disc" data-track="5" aria-label="Asbab Bazi" aria-pressed="false"><i></i></button>
+        <div class="section-top"><button class="back-room" data-go="home">↶ برگشت به اتاق</button><h2>اتاقکِ <em>صدا</em></h2></div>
+        <div class="record-studio">
+          <aside class="record-library">
+            <div class="library-heading"><span>آرشیو دیسک‌ها</span><b>انتخاب کن</b></div>
+            <div class="record-stack" id="record-stack">
+              <button class="record-choice is-selected" data-track="0" draggable="true" aria-pressed="true"><span class="mini-vinyl"><i></i></span><span class="record-meta"><strong>ADHD Remix</strong><small>die4saly</small></span><b class="record-number">۰۱</b></button>
+              <button class="record-choice" data-track="1" draggable="true" aria-pressed="false"><span class="mini-vinyl"><i></i></span><span class="record-meta"><strong>Vasam Ajib Bood</strong><small>mvshreghi</small></span><b class="record-number">۰۲</b></button>
+              <button class="record-choice" data-track="2" draggable="true" aria-pressed="false"><span class="mini-vinyl"><i></i></span><span class="record-meta"><strong>Twentysix</strong><small>ramtinqanbari26</small></span><b class="record-number">۰۳</b></button>
+              <button class="record-choice" data-track="3" draggable="true" aria-pressed="false"><span class="mini-vinyl"><i></i></span><span class="record-meta"><strong>Do Be Shak</strong><small>almightyaliz</small></span><b class="record-number">۰۴</b></button>
+              <button class="record-choice" data-track="4" draggable="true" aria-pressed="false"><span class="mini-vinyl"><i></i></span><span class="record-meta"><strong>Hysteric</strong><small>isamdolavion</small></span><b class="record-number">۰۵</b></button>
+              <button class="record-choice" data-track="5" draggable="true" aria-pressed="false"><span class="mini-vinyl"><i></i></span><span class="record-meta"><strong>Asbab Bazi</strong><small>mvshreghi</small></span><b class="record-number">۰۶</b></button>
             </div>
-            <div class="track-names">
-              <button data-track="0" class="is-selected">ADHD Remix</button><button data-track="1">Vasam Ajib Bood</button><button data-track="2">Twentysix</button><button data-track="3">Do Be Shak</button><button data-track="4">Hysteric</button><button data-track="5">Asbab Bazi</button>
+          </aside>
+          <div class="turntable-console">
+            <div class="deck-topline"><div class="deck-brand"><span class="deck-logo">M</span><b>MiXO <i>6</i></b><small>DIRECT DRIVE</small></div><div class="deck-power"><i></i><span>POWER</span></div></div>
+            <div class="deck-body">
+              <div class="deck-display"><div class="display-label">NOW ON DECK</div><strong id="deck-song-title">هنوز دیسکی داخل پلیر نیست</strong><span id="deck-artist">یک دیسک از آرشیو انتخاب کن</span><div class="display-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="deck-mechanics">
+                <div class="platter-drop" id="platter-drop" aria-label="محل گذاشتن دیسک" role="button" tabindex="0">
+                  <div class="platter-rim"><div class="platter-mat">
+                    <div class="loaded-record" id="loaded-record"><span class="record-grooves"></span><span class="record-center"><b>MiXO</b><i></i></span></div>
+                    <div class="spindle"></div>
+                  </div></div><span class="platter-caption">صفحه‌ی گردان</span>
+                </div>
+                <div class="tonearm"><div class="arm-pivot"><i></i></div><div class="arm-bar"></div><div class="arm-head"><i></i></div><div class="arm-needle"></div></div>
+                <div class="deck-controls"><div class="control-knob control-speed"><i></i><span>33 / 45</span></div><div class="control-knob control-pitch"><i></i><span>PITCH</span></div><div class="control-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              </div>
+              <div class="deck-bottomline"><span>ANTI-SKATE</span><i></i><span>STEREO / 2 CHANNEL</span><i></i><span>33⅓ RPM</span></div>
             </div>
-            <iframe id="soundcloud-player" title="پخش‌کننده موزیک SoundCloud" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdie4saly%2Fadhd-remix&color=%237b83f5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
-            <a id="open-soundcloud" class="soundcloud-open" href="https://soundcloud.com/die4saly/adhd-remix" target="_blank" rel="noopener">باز کردن در SoundCloud ↗</a>
+            <div class="deck-actions">
+              <button id="load-disc" class="deck-button deck-load" disabled>گذاشتن دیسک روی صفحه <span>↓</span></button>
+              <button id="play-toggle" class="deck-button deck-play" disabled><span class="play-icon">▶</span> شروع پخش</button>
+              <button id="eject-disc" class="deck-button deck-eject" disabled>بیرون آوردن دیسک</button>
+            </div>
+            <div class="drop-hint">دیسک را بکش و روی صفحه بگذار؛ یا انتخابش کن و دکمه‌ی گذاشتن دیسک را بزن.</div>
+            <iframe id="soundcloud-player" title="پخش‌کننده موزیک SoundCloud" allow="autoplay" loading="lazy" src="about:blank"></iframe>
+            <a id="open-soundcloud" class="soundcloud-open" href="https://soundcloud.com/die4saly/adhd-remix" target="_blank" rel="noopener">باز کردن آهنگ در SoundCloud ↗</a>
           </div>
         </div>
       </section>
@@ -258,6 +272,7 @@
               <g class="chart-grid"><path d="M30 70H1070M30 155H1070M30 240H1070M30 325H1070"/><path d="M120 35V370M330 35V370M540 35V370M750 35V370M960 35V370"/></g>
               <path class="chart-fill" d="M30 291C82 275 105 170 165 195S237 280 282 230S351 88 415 135S503 263 565 196S660 83 715 124S794 250 858 196S947 116 1002 147S1042 177 1070 72V370H30Z"/>
               <path class="chart-line" d="M30 291C82 275 105 170 165 195S237 280 282 230S351 88 415 135S503 263 565 196S660 83 715 124S794 250 858 196S947 116 1002 147S1042 177 1070 72"/>
+              <path class="chart-rising" d="M30 291C55 280 82 206 108 178 M240 270C282 250 326 130 365 103 M510 250C565 220 627 111 680 96 M815 230C870 195 927 124 970 118 M1050 165C1060 145 1066 100 1070 72"/>
               <circle class="chart-point" cx="1070" cy="72" r="8"/>
             </svg>
           </div>
@@ -276,10 +291,8 @@
           <a class="portal portal-instagram" href="https://instagram.com/HAMID_MIXO" data-eye-link aria-label="اینستاگرام"><span class="portal-symbol">◎</span><span>Instagram</span><small>اینستاگرام</small></a>
           <a class="portal portal-steam" href="https://steamcommunity.com/id/MIXO6/" data-eye-link aria-label="Steam"><span class="portal-symbol">◈</span><span>Steam</span><small>استیم</small></a>
         </div>
-        <div class="eye-layer" id="eye-layer" aria-hidden="true">
-          <div class="eye eye-1"><i></i></div><div class="eye eye-2"><i></i></div><div class="eye eye-3"><i></i></div><div class="eye eye-4"><i></i></div><div class="eye eye-5"><i></i></div><div class="eye eye-6"><i></i></div><div class="eye eye-7"><i></i></div><div class="eye eye-8"><i></i></div><div class="eye eye-9"><i></i></div>
-        </div>
-        <div class="magnifier" id="magnifier" aria-hidden="true"><i></i></div>
+        <div class="eye-layer" id="eye-layer" aria-hidden="true"><div class="eye eye-1"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-2"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-3"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-4"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-5"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-6"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-7"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-8"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-9"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-10"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-11"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div><div class="eye eye-12"><span class="vessels"></span><i class="iris"></i><b class="pupil"></b><em class="glint"></em></div></div>
+        <div class="magnifier" id="magnifier" aria-hidden="true"><div class="magnifier-lens"><i></i><b></b><span></span></div><div class="magnifier-handle"><i></i></div><div class="magnifier-rivet rivet-one"></div><div class="magnifier-rivet rivet-two"></div></div>
       </section>
     </main>
 
