@@ -21,6 +21,25 @@ jobs:
         uses: actions/checkout@v4
       - name: Set up Pages
         uses: actions/configure-pages@v5
+      - name: Assemble uploaded room artwork
+        run: |
+          python - <<'PY'
+          import base64
+          import shutil
+          from pathlib import Path
+          source = Path("assets/_room-source")
+          parts = sorted(source.glob("part-*.txt"))
+          if len(parts) != 8:
+              raise SystemExit(f"Expected 8 room-image chunks, got {len(parts)}")
+          encoded = "".join(p.read_text(encoding="ascii").strip() for p in parts)
+          image = base64.b64decode(encoded, validate=True)
+          if len(image) != 48362 or image[:4] != b"RIFF" or image[8:12] != b"WEBP":
+              raise SystemExit("Room artwork failed WebP validation")
+          target = Path("assets/mixo-room.webp")
+          target.write_bytes(image)
+          shutil.rmtree(source)
+          print(f"Room image assembled: {len(image)} bytes")
+          PY
       - name: Upload site files
         uses: actions/upload-pages-artifact@v4
         with:

@@ -118,7 +118,7 @@ body.is-transitioning .wipe{animation:wipe .68s var(--ease)}@keyframes wipe{0%{t
 #soundcloud-player{display:block;width:100%;height:1px;opacity:.01;border:0;pointer-events:none}
 .soundcloud-open{display:block;text-align:center;margin-top:7px;color:#8292b1;font-size:10px;text-decoration:none}.soundcloud-open:hover{color:var(--cyan)}
 @keyframes record-turn{to{transform:rotate(360deg)}}
-;min-height:310px;grid-column:1/-1;border-radius:12px;background:linear-gradient(145deg,#1d2b40,#111b2b 62%,#1a2639);border:1px solid rgba(171,190,224,.13);box-shadow:inset 0 0 30px rgba(0,0,0,.42);overflow:hidden}
+
 .deck-mechanics:before{content:"";position:absolute;inset:9px;border:1px solid rgba(160,182,214,.07);border-radius:8px;pointer-events:none}
 .platter-drop{position:absolute;left:50%;top:50%;width:min(61%,335px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;outline:none;transition:filter .25s}
 .platter-drop:focus-visible,.platter-drop.is-over{filter:drop-shadow(0 0 22px rgba(119,229,223,.45))}
