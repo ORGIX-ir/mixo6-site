@@ -1,62 +1,215 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090a12">
-<meta name="description" content="MiXO 6 — Hamid's interactive gaming hideout">
-<title>MiXO 6 — Hamid's Hideout</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
-<link rel="stylesheet" href="./styles.css">
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d26">
+  <meta name="description" content="MiXO 6 — دنیای بازی، موزیک و ستاپ میکسو">
+  <title>MiXO 6 — دنیای میکسو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<main id="experience">
-<canvas id="room-canvas" aria-label="Interactive 3D gaming room. Click objects to open their sections."></canvas>
-<header class="top-hud">
-<button class="brand-mark" id="home-button" aria-label="Return to room">
-<span class="brand-name">MiXO <b>6</b></span><span class="brand-sub">HAMID'S HIDEOUT <i>/ اتاق بازی</i></span>
-</button>
-<div class="day-night"><button class="mode-btn is-active" id="day-mode">☼ DAY</button><button class="mode-btn" id="night-mode">☾ NIGHT</button></div>
-</header>
-<div class="room-hint" id="room-hint"><span class="hint-dot"></span><span id="hint-copy">CLICK AN OBJECT TO EXPLORE / روی وسایل کلیک کن</span></div>
-<nav class="bottom-nav" aria-label="Room sections">
-<button data-stage="0" class="nav-chip is-active"><span>00</span> ROOM</button>
-<button data-stage="1" class="nav-chip"><span>01</span> GAMES</button>
-<button data-stage="2" class="nav-chip"><span>02</span> PC CORE</button>
-<button data-stage="3" class="nav-chip"><span>03</span> SOUND</button>
-<button data-stage="4" class="nav-chip"><span>04</span> PLAYER</button>
-<button data-stage="5" class="nav-chip"><span>05</span> WORKSHOP</button>
-</nav>
-<div class="stage-indicator"><strong id="stage-number">01</strong><span>/ 06</span><small id="stage-name">THE ROOM</small></div>
-<div class="scroll-cue"><span class="scroll-wheel"></span><span>SCROLL TO MOVE / اسکرول کن</span></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" data-go="home" aria-label="صفحه اصلی MiXO 6">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 42 42" role="presentation">
+            <path d="M7 29V13l8-5 7 5 7-5 6 5v16l-6 5-7-5-7 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 28V18l7 5 7-5v10" fill="none" stroke="#75e8e7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>MiXO <i>6</i></strong><small>دنیای میکسو</small></span>
+      </a>
+      <nav class="main-nav" aria-label="بخش‌های سایت">
+        <button class="nav-link is-active" data-go="home" aria-current="page">خونه</button>
+        <button class="nav-link" data-go="setup">سیستم من</button>
+        <button class="nav-link" data-go="games">بازی‌ها</button>
+        <button class="nav-link" data-go="music">موزیک</button>
+        <button class="nav-link" data-go="player">پلیر</button>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span></button>
+    </header>
 
-<section class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-<div class="welcome-grid"></div><div class="welcome-card">
-<div class="eyebrow">PERSONAL GAME SPACE // 06</div>
-<h1 id="welcome-title">MiXO <em>6</em></h1>
-<p class="welcome-sub">HAMID'S HIDEOUT <span>— NO SLEEP CLUB</span></p>
-<p class="welcome-fa" dir="rtl">اتاق خودمه. قوانین خودمه.</p>
-<label class="name-label" for="visitor-name">WHAT SHOULD I CALL YOU? <span>/ اختیاری</span></label>
-<input id="visitor-name" maxlength="24" autocomplete="nickname" placeholder="Your name (optional)">
-<div class="welcome-actions">
-<button class="main-action" id="start-button">START THE ROOM <b>↗</b></button>
-<button class="ghost-action" id="rate-shortcut">RATE THIS SPACE ☆</button>
-</div>
-<div class="welcome-foot">EXPLORE <i>·</i> INTERACT <i>·</i> REPEAT</div>
-</div></section>
+    <main class="viewport" id="viewport">
+      <section class="screen screen-home is-active" id="screen-home" data-screen="home" aria-hidden="false">
+        <div class="home-layout">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark"></span> یه گوشه از دنیای من</p>
+            <h1>بازی، موزیک<br><span>و حالِ خودم.</span></h1>
+            <p class="hero-description">اینجا همه‌چی همون‌جوریه که دوست دارم؛ یه ستاپ جمع‌وجور، کلی بازی و موزیکی که همیشه توی پس‌زمینه‌ست.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-go="setup">ستاپمو ببین <span>↙</span></button>
+              <button class="button button-quiet" data-go="music"><span class="play-mini">▶</span> بریم سراغ موزیک</button>
+            </div>
+            <div class="hero-specs" aria-label="مشخصات سیستم">
+              <div><span>پردازنده</span><strong>Core i5-13600KF</strong></div><i></i>
+              <div><span>حافظه</span><strong>32 GB DDR5</strong></div><i></i>
+              <div><span>گرافیک</span><strong>RTX 4070 Ti</strong></div>
+            </div>
+          </div>
+          <div class="hero-art-wrap">
+            <div class="art-aura"></div>
+            <svg class="setup-art" viewBox="0 0 760 590" role="img" aria-labelledby="setup-art-title setup-art-desc">
+              <title id="setup-art-title">تصویرسازی دوبعدی ستاپ گیمینگ MiXO</title>
+              <desc id="setup-art-desc">مانیتور، کیس، کیبورد و خطوط نوری آبی و بنفش در یک ترکیب گرافیکی دوبعدی</desc>
+              <defs>
+                <linearGradient id="screenFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#253b75"/><stop offset=".55" stop-color="#594b9d"/><stop offset="1" stop-color="#101b45"/></linearGradient>
+                <linearGradient id="caseFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#263b71"/><stop offset=".6" stop-color="#18264e"/><stop offset="1" stop-color="#101735"/></linearGradient>
+                <linearGradient id="blueGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ce8ed"/><stop offset=".52" stop-color="#7395ff"/><stop offset="1" stop-color="#c1a0ff"/></linearGradient>
+                <linearGradient id="deskFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#273764"/><stop offset="1" stop-color="#111a3b"/></linearGradient>
+                <radialGradient id="fanFill"><stop offset="0" stop-color="#c7b5ff" stop-opacity=".85"/><stop offset=".22" stop-color="#6b8bff" stop-opacity=".24"/><stop offset=".68" stop-color="#4ee0e0" stop-opacity=".12"/><stop offset="1" stop-color="#4ee0e0" stop-opacity="0"/></radialGradient>
+                <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <pattern id="screenGrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#b5c7ff" stroke-opacity=".14" stroke-width="1"/></pattern>
+              </defs>
+              <circle cx="390" cy="292" r="220" fill="#435ed0" opacity=".09"/>
+              <circle cx="390" cy="292" r="176" fill="none" stroke="#9e9cff" stroke-opacity=".12" stroke-dasharray="3 12"/>
+              <path d="M50 480H710M112 500H654" stroke="#7f9bff" stroke-opacity=".18" stroke-width="2"/>
+              <g class="art-orbit orbit-one"><path d="M88 188C145 83 283 47 406 75" fill="none" stroke="#879dff" stroke-opacity=".52" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 10"/><circle cx="406" cy="75" r="5" fill="#a9a5ff" filter="url(#softGlow)"/></g>
+              <g class="art-orbit orbit-two"><path d="M522 93C667 133 710 259 676 370" fill="none" stroke="#67e5e3" stroke-opacity=".38" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 12"/><circle cx="676" cy="370" r="5" fill="#67e5e3" filter="url(#softGlow)"/></g>
+              <g class="floating-art art-screen">
+                <path d="M130 160Q130 148 144 148H476Q490 148 490 162V365H130Z" fill="#0b1431" stroke="#91a8ff" stroke-opacity=".72" stroke-width="3"/>
+                <path d="M145 164H475V344H145Z" fill="url(#screenFace)"/><path d="M145 164H475V344H145Z" fill="url(#screenGrid)"/>
+                <path d="M145 164L318 164L145 344Z" fill="#7f9dff" opacity=".08"/>
+                <path d="M175 306C226 251 263 277 307 226S390 186 444 209" fill="none" stroke="url(#blueGlow)" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)"/>
+                <path d="M175 319C230 285 257 298 304 264S390 224 445 243" fill="none" stroke="#b6a4ff" stroke-opacity=".58" stroke-width="2"/>
+                <circle cx="362" cy="232" r="54" fill="none" stroke="#8da8ff" stroke-opacity=".28" stroke-width="2"/><circle cx="362" cy="232" r="37" fill="none" stroke="#6de5e2" stroke-opacity=".36" stroke-width="2" stroke-dasharray="5 8"/>
+                <path d="M281 365V407M339 365V407M247 410H373" fill="none" stroke="#778fca" stroke-width="10" stroke-linecap="round"/><path d="M260 414H359" stroke="#a9b5ff" stroke-opacity=".5" stroke-width="2"/>
+              </g>
+              <g class="floating-art art-case">
+                <path d="M520 116L657 145V429L520 400Z" fill="url(#caseFace)" stroke="#819bff" stroke-width="2.5"/><path d="M538 137L640 159V402L538 381Z" fill="#0d1738" stroke="#92aaff" stroke-opacity=".52" stroke-width="1.5"/><path d="M548 151L630 168V390L548 373Z" fill="#192953"/>
+                <g transform="translate(590 211)"><circle class="fan-spin" r="39" fill="url(#fanFill)" stroke="#70e4ed" stroke-opacity=".78" stroke-width="2"/><circle r="26" fill="none" stroke="#91a5ff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="20 8"/><path d="M0-24Q17-17 8-3Q2 5 0 0Q-7-12 0-24ZM24 0Q17 17 3 8Q-5 2 0 0Q12-7 24 0ZM0 24Q-17 17-8 3Q-2-5 0 0Q7 12 0 24ZM-24 0Q-17-17-3-8Q5-2 0 0Q-12 7-24 0Z" fill="#9ea8ff" opacity=".55"/><circle r="6" fill="#72e8e5"/></g>
+                <g transform="translate(590 315)"><circle class="fan-spin reverse" r="39" fill="url(#fanFill)" stroke="#b59cff" stroke-opacity=".86" stroke-width="2"/><circle r="26" fill="none" stroke="#70e4ed" stroke-opacity=".6" stroke-width="2" stroke-dasharray="17 9"/><path d="M0-24Q17-17 8-3Q2 5 0 0Q-7-12 0-24ZM24 0Q17 17 3 8Q-5 2 0 0Q12-7 24 0ZM0 24Q-17 17-8 3Q-2-5 0 0Q7 12 0 24ZM-24 0Q-17-17-3-8Q5-2 0 0Q-12 7-24 0Z" fill="#8bdff0" opacity=".55"/><circle r="6" fill="#bba7ff"/></g>
+                <path d="M554 355L622 370" stroke="#68e5e2" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)"/><path d="M550 178L625 193" stroke="#b6a4ff" stroke-opacity=".65" stroke-width="2"/><circle cx="612" cy="382" r="4" fill="#72e8e5"/>
+              </g>
+              <g class="floating-art art-desk">
+                <path d="M84 427L690 427L726 457L49 457Z" fill="url(#deskFace)" stroke="#829bff" stroke-opacity=".7" stroke-width="2"/><path d="M103 458L677 458L656 487H125Z" fill="#111a39"/>
+                <path d="M115 458L102 529M660 458L676 529" stroke="#52658f" stroke-width="8" stroke-linecap="round"/><path d="M87 438H686" stroke="#70e5e8" stroke-opacity=".68" stroke-width="2" filter="url(#softGlow)"/>
+                <path d="M250 438L470 438L452 451H270Z" fill="#6a78b8" opacity=".52"/><g transform="translate(324 428)"><path d="M-66 0L66 0L51 25H-50Z" fill="#1b2b55" stroke="#9aabff" stroke-width="1.5"/><path d="M-51 7H53M-45 14H47" stroke="#75dfeb" stroke-opacity=".78" stroke-width="2" stroke-dasharray="4 5"/></g>
+              </g>
+              <g class="floating-art art-speaker"><rect x="73" y="346" width="39" height="79" rx="8" fill="#18264d" stroke="#7f98ff" stroke-width="2"/><circle cx="92" cy="370" r="10" fill="#8c9aff" opacity=".62"/><circle cx="92" cy="400" r="14" fill="#111b3d" stroke="#67e4e6" stroke-opacity=".78" stroke-width="2"/><circle cx="92" cy="400" r="5" fill="#7edfe8"/></g>
+              <g class="floating-art art-mic"><path d="M694 346V397M680 398H708" stroke="#819bff" stroke-width="5" stroke-linecap="round"/><rect x="684" y="318" width="20" height="37" rx="10" fill="#1d2b56" stroke="#9ca9ff" stroke-width="2"/><path d="M680 334Q680 364 694 364Q708 364 708 334" fill="none" stroke="#6ee5e4" stroke-width="2"/></g>
+              <g class="art-sparkles"><path d="M100 106V126M90 116H110M700 188V208M690 198H710M478 63V77M471 70H485" stroke="#b5a5ff" stroke-width="2" stroke-linecap="round"/><circle cx="208" cy="89" r="3" fill="#6fe5e5"/><circle cx="713" cy="301" r="3" fill="#b6a4ff"/><circle cx="453" cy="492" r="3" fill="#6fe5e5"/></g>
+            </svg>
+            <div class="floating-chip chip-cpu"><span class="chip-icon">⌁</span><span>Core i5<br><b>13600KF</b></span></div>
+            <div class="floating-chip chip-ram"><span class="chip-icon">▥</span><span>حافظه رم<br><b>32 GB DDR5</b></span></div>
+            <div class="art-caption"><span class="caption-dot"></span> ستاپ خودمه؛ ساده و آماده‌ی بازی</div>
+          </div>
+        </div>
+        <div class="home-bottom"><span>خوش اومدی به دنیای من</span><span class="home-bottom-line"></span><button data-go="games">یه چرخی بزن <b>←</b></button></div>
+      </section>
 
-<section class="detail-panel" id="detail-panel" aria-hidden="true">
-<div class="panel-top"><div><span class="panel-kicker" id="panel-kicker">OBJECT 01 // DISPLAY</span><div class="panel-brand">MiXO 6 <span>· PERSONAL SPACE</span></div></div><button class="back-button" id="back-button">← BACK TO ROOM</button></div>
-<div class="panel-heading"><h2 id="panel-title">GAME <em>VAULT</em></h2><p id="panel-subtitle">THE GAMES I KEEP COMING BACK TO.</p></div>
-<div class="panel-content" id="panel-content"></div>
-<div class="panel-footer"><span id="panel-footnote">NO MISSIONS. JUST MY WORLD.</span><span class="footer-mark">06 / MiXO</span></div>
-</section>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="webgl-fallback" id="webgl-fallback" hidden><div class="fallback-card"><span class="eyebrow">MiXO 6 / FALLBACK MODE</span><h2>3D is unavailable on this device.</h2><p>The interactive panels still work. Enable WebGL or try another browser to see the full room.</p></div></div>
-</main>
-<script type="module" src="./app.js"></script>
-</body></html>
+      <section class="screen" id="screen-setup" data-screen="setup" aria-hidden="true">
+        <div class="section-wrap">
+          <div class="section-heading"><div><p class="eyebrow">سیستم من</p><h2>همه‌چی سرِ <span>جاشه.</span></h2></div><p class="section-intro">ترکیب اصلی ستاپم؛ برای بازی، کار و یه عالمه وقت‌گذرونی.</p></div>
+          <div class="hardware-layout">
+            <div class="hardware-cards">
+              <article class="hardware-card hardware-card-feature"><span class="hardware-icon cpu-icon">⌘</span><span class="hardware-label">پردازنده</span><strong>Core i5-13600KF</strong><small>Intel Core</small><div class="card-corner"></div></article>
+              <article class="hardware-card hardware-card-memory"><span class="hardware-icon ram-icon">▥</span><span class="hardware-label">حافظه رم</span><strong>32 GB <em>DDR5</em></strong><small>برای اجرای روان‌تر</small><div class="ram-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="hardware-card hardware-card-gpu"><span class="hardware-icon gpu-icon">◈</span><span class="hardware-label">کارت گرافیک</span><strong>RTX 4070 Ti</strong><small>NVIDIA GeForce</small><div class="gpu-glow"></div></article>
+            </div>
+            <div class="hardware-visual">
+              <div class="hardware-visual-top"><span>قلب ستاپ</span><span class="live-pulse"></span></div>
+              <svg viewBox="0 0 490 330" role="img" aria-label="طرح دوبعدی مدار و قطعات سیستم">
+                <defs><linearGradient id="boardGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243d76"/><stop offset="1" stop-color="#101934"/></linearGradient><linearGradient id="chipGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#667fe3"/><stop offset="1" stop-color="#a78ef2"/></linearGradient></defs>
+                <path d="M40 43H449V281H40Z" fill="url(#boardGradient)" stroke="#748cff" stroke-opacity=".62" stroke-width="2"/>
+                <path d="M62 66H427V259H62Z" fill="none" stroke="#6ce4e4" stroke-opacity=".2" stroke-dasharray="4 8"/>
+                <path d="M75 103H161V133H203M75 228H145V197H188M318 83H378V125H412M315 245H386V210H416" fill="none" stroke="#6ddfe8" stroke-opacity=".66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="185" y="105" width="124" height="114" rx="12" fill="url(#chipGradient)" stroke="#c3b4ff" stroke-width="2"/><rect x="201" y="121" width="92" height="82" rx="7" fill="#111b3d" stroke="#8da5ff" stroke-width="2"/>
+                <path d="M217 151H277M217 164H263M217 177H273" stroke="#78e4e4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+                <g fill="#a9b5ff"><rect x="198" y="91" width="10" height="14" rx="2"/><rect x="222" y="91" width="10" height="14" rx="2"/><rect x="246" y="91" width="10" height="14" rx="2"/><rect x="270" y="91" width="10" height="14" rx="2"/><rect x="198" y="219" width="10" height="14" rx="2"/><rect x="222" y="219" width="10" height="14" rx="2"/><rect x="246" y="219" width="10" height="14" rx="2"/><rect x="270" y="219" width="10" height="14" rx="2"/></g>
+                <g transform="translate(360 172)"><rect x="-15" y="-62" width="32" height="124" rx="5" fill="#111a39" stroke="#8b9cff" stroke-width="2"/><rect x="-7" y="-52" width="16" height="104" rx="3" fill="#526fcb"/><path d="M-4 -42H6M-4 -23H6M-4 -4H6M-4 15H6M-4 34H6" stroke="#8de5e6" stroke-width="3" stroke-linecap="round"/></g>
+                <g fill="#6ce3e5"><circle cx="87" cy="88" r="5"/><circle cx="404" cy="90" r="5"/><circle cx="92" cy="240" r="5"/><circle cx="402" cy="237" r="5"/></g><path d="M110 52V34H148M337 279V296H382" fill="none" stroke="#a99aff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div class="hardware-visual-caption"><span>قدرتِ کافی برای بازی‌های سنگین</span><b>MiXO 6</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-games" data-screen="games" aria-hidden="true">
+        <div class="section-wrap">
+          <div class="section-heading"><div><p class="eyebrow">وقت بازیه</p><h2>این روزا چی <span>بازی می‌کنم؟</span></h2></div><p class="section-intro">چندتا از بازی‌هایی که بیشتر باهاشون سر و کله می‌زنم.</p></div>
+          <div class="games-grid">
+            <a class="game-card game-wide" href="https://store.steampowered.com/app/730/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۱</span><span class="game-info"><small>رقابتی / شوتر</small><strong>Counter-Strike 2</strong></span><span class="game-arrow">↗</span></a>
+            <a class="game-card" href="https://store.steampowered.com/app/359550/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/359550/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۲</span><span class="game-info"><small>تاکتیکی</small><strong>Rainbow Six Siege</strong></span><span class="game-arrow">↗</span></a>
+            <a class="game-card" href="https://store.steampowered.com/app/2073620/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2073620/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۳</span><span class="game-info"><small>اکسترکشن شوتر</small><strong>Arena Breakout</strong></span><span class="game-arrow">↗</span></a>
+            <a class="game-card" href="https://store.steampowered.com/app/2807960/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2807960/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۴</span><span class="game-info"><small>جنگی / آنلاین</small><strong>Battlefield 6</strong></span><span class="game-arrow">↗</span></a>
+            <a class="game-card" href="https://store.steampowered.com/app/252490/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۵</span><span class="game-info"><small>بقا / ساخت‌وساز</small><strong>Rust</strong></span><span class="game-arrow">↗</span></a>
+            <a class="game-card" href="https://store.steampowered.com/app/529340/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/529340/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۶</span><span class="game-info"><small>استراتژی</small><strong>Victoria 3</strong></span><span class="game-arrow">↗</span></a>
+            <a class="game-card" href="https://store.steampowered.com/app/271590/" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="" loading="lazy"><span class="game-shade"></span><span class="game-number">۰۷</span><span class="game-info"><small>جهان‌باز</small><strong>GTA Online</strong></span><span class="game-arrow">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-music" data-screen="music" aria-hidden="true">
+        <div class="section-wrap music-wrap">
+          <div class="section-heading"><div><p class="eyebrow">هدفون رو وصل کن</p><h2>بذار موزیک <span>پخش شه.</span></h2></div><p class="section-intro">این لیست همون آهنگ‌هاییه که خودم انتخاب کردم.</p></div>
+          <div class="music-layout">
+            <div class="music-player-card">
+              <div class="player-orb" aria-hidden="true"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-disc"><span>MiXO</span><i>♪</i></div><div class="orb-dot"></div></div>
+              <div class="now-playing"><span class="now-label"><i></i> آهنگ انتخاب‌شده</span><h3 id="now-title">ADHD Remix</h3><p id="now-artist">die4saly</p></div>
+              <div class="soundcloud-frame"><iframe id="soundcloud-player" title="پخش‌کننده SoundCloud" allow="autoplay" loading="eager" scrolling="no" frameborder="0" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdie4saly%2Fadhd-remix&color=%237b83f5&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true"></iframe></div>
+              <div class="player-actions"><button class="button button-primary" id="play-selected"><span>▶</span> پخش آهنگ انتخاب‌شده</button><a class="soundcloud-link" id="open-soundcloud" href="https://soundcloud.com/die4saly/adhd-remix" target="_blank" rel="noopener">باز کردن در SoundCloud ↗</a></div>
+            </div>
+            <div class="playlist-card">
+              <div class="playlist-heading"><div><h3>لیست پخش من</h3><p>آخرین آهنگ اضافه‌شده، اول لیسته.</p></div><span class="track-count">۰۶ آهنگ</span></div>
+              <div class="track-list" id="track-list">
+                <button class="track-row is-selected" data-track="0" aria-pressed="true"><span class="track-index">۰۱</span><span class="track-art track-art-one">♪</span><span class="track-copy"><strong>ADHD Remix</strong><small>die4saly</small></span><span class="track-play">▶</span></button>
+                <button class="track-row" data-track="1" aria-pressed="false"><span class="track-index">۰۲</span><span class="track-art track-art-two">♫</span><span class="track-copy"><strong>Vasam Ajib Bood</strong><small>mvshreghi</small></span><span class="track-play">▶</span></button>
+                <button class="track-row" data-track="2" aria-pressed="false"><span class="track-index">۰۳</span><span class="track-art track-art-three">♪</span><span class="track-copy"><strong>Twentysix</strong><small>ramtinqanbari26</small></span><span class="track-play">▶</span></button>
+                <button class="track-row" data-track="3" aria-pressed="false"><span class="track-index">۰۴</span><span class="track-art track-art-four">♫</span><span class="track-copy"><strong>Do Be Shak</strong><small>almightyaliz</small></span><span class="track-play">▶</span></button>
+                <button class="track-row" data-track="4" aria-pressed="false"><span class="track-index">۰۵</span><span class="track-art track-art-five">♪</span><span class="track-copy"><strong>Hysteric</strong><small>isamdolavion</small></span><span class="track-play">▶</span></button>
+                <button class="track-row" data-track="5" aria-pressed="false"><span class="track-index">۰۶</span><span class="track-art track-art-six">♫</span><span class="track-copy"><strong>Asbab Bazi</strong><small>mvshreghi</small></span><span class="track-play">▶</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-player" data-screen="player" aria-hidden="true">
+        <div class="section-wrap player-wrap">
+          <div class="section-heading"><div><p class="eyebrow">پروفایل پلیر</p><h2>وقتی می‌ریم <span>رقابتی.</span></h2></div><p class="section-intro">یه کم بازی، یه کم کل‌کل، کلی لحظه‌ی خوب.</p></div>
+          <div class="player-layout">
+            <div class="ping-card">
+              <div class="ping-card-head"><span>پینگ معمول من</span><span class="ping-status"><i></i> بازه‌ی نمایش</span></div>
+              <div class="ping-value"><strong>۱۱۰</strong><span>تا</span><strong>۲۲۰</strong><small>ms</small></div>
+              <div class="ping-meter" aria-label="بازه پینگ ۱۱۰ تا ۲۲۰ میلی‌ثانیه"><div class="ping-meter-track"><i></i><b></b></div><div class="ping-meter-labels"><span>۱۱۰ ms</span><span>۲۲۰ ms</span></div></div>
+              <svg class="ping-chart" viewBox="0 0 520 112" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="pingLine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67e5e5"/><stop offset=".5" stop-color="#8295ff"/><stop offset="1" stop-color="#c29cff"/></linearGradient><linearGradient id="pingArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8295ff" stop-opacity=".25"/><stop offset="1" stop-color="#8295ff" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 81C26 80 37 64 58 68S88 91 112 74S145 31 171 43S205 74 226 64S252 24 278 38S311 86 336 71S367 49 390 58S421 25 446 39S490 62 520 25V112H0Z" fill="url(#pingArea)"/>
+                <path d="M0 81C26 80 37 64 58 68S88 91 112 74S145 31 171 43S205 74 226 64S252 24 278 38S311 86 336 71S367 49 390 58S421 25 446 39S490 62 520 25" fill="none" stroke="url(#pingLine)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="446" cy="39" r="5" fill="#c29cff"/><circle cx="446" cy="39" r="11" fill="#c29cff" opacity=".18"/>
+              </svg>
+              <p class="ping-note">این نمودار فقط نمایش گرافیکی بازه‌ی پینگه؛ تست زنده‌ی اتصال نیست.</p>
+            </div>
+            <div class="rank-grid">
+              <article class="rank-card rank-cs"><span class="rank-icon">✳</span><small>CS2 PREMIER</small><strong>15,000</strong><span>ریتینگ</span></article>
+              <article class="rank-card rank-r6"><span class="rank-icon">◈</span><small>RAINBOW SIX</small><strong>GOLD</strong><span>رنک فعلی</span></article>
+              <article class="rank-card rank-vibe"><span class="rank-icon">♫</span><small>مود همیشگی</small><strong>NO SLEEP</strong><span>یه دست دیگه؟</span></article>
+            </div>
+          </div>
+          <div class="profile-bottom">
+            <div><strong>پیدام کن اینجاها</strong><span>بقیه‌ی ماجرا اون‌طرفه.</span></div>
+            <div class="profile-links"><a href="https://steamcommunity.com/id/MIXO6/" target="_blank" rel="noopener">پروفایل استیم <b>↗</b></a><a href="https://instagram.com/HAMID_MIXO" target="_blank" rel="noopener">اینستاگرام <b>↗</b></a><a href="https://rtx-game.rtx-game.workers.dev/" target="_blank" rel="noopener">پروژه RTX GAME <b>↗</b></a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <span class="footer-brand">MiXO <b>6</b></span><span class="footer-message">یه گوشه برای بازی و موزیک.</span>
+      <div class="footer-controls"><button id="prev-screen" aria-label="بخش قبلی">→</button><span id="screen-counter">۰۱ / ۰۵</span><button id="next-screen" aria-label="بخش بعدی">←</button></div>
+    </footer>
+  </div>
+  <div class="transition-wipe" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
