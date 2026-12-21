@@ -161,12 +161,12 @@
     }
     function clearLens(){
       lastTarget=null;lensScene=null;view.replaceChildren();
-      magnifier.classList.remove('has-target');magnifier.style.opacity='0';magnifier.style.transform='translate(-50%,-50%) scale(.7)';
+      magnifier.classList.remove('has-target');magnifier.style.opacity='0';magnifier.style.transform='translate(-50%,-50%)';
     }
     page.addEventListener('pointermove',e=>{
       const target=e.target.closest('[data-eye-link]');
       if(!target){clearLens();return}
-      magnifier.style.left=e.clientX+'px';magnifier.style.top=e.clientY+'px';magnifier.style.opacity='1';magnifier.style.transform='translate(-50%,-50%) scale(1) rotate(-7deg)';
+      magnifier.style.left=e.clientX+'px';magnifier.style.top=e.clientY+'px';magnifier.style.opacity='1';magnifier.style.transform='translate(-50%,-50%)';
       magnify(e,target);
       const rect=page.getBoundingClientRect(),nx=(e.clientX-rect.left)/rect.width-.5,ny=(e.clientY-rect.top)/rect.height-.5;
       $$('.eye .pupil',layer).forEach((p,i)=>{

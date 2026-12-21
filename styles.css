@@ -1018,3 +1018,12 @@ body.is-home .hotspot.hs-music{left:23.1%!important;top:49.4%!important;width:11
   .arm-bar{height:38%!important}
   .tonearm.is-engaged .tonearm-arm{transform:rotate(0deg)!important}
 }
+
+/* Keep the magnifier glass at its designed size; only its opacity changes on entry/exit. */
+.links-screen.is-active .magnifier,
+.links-screen.is-active:hover .magnifier{
+  transform:translate(-50%,-50%)!important;
+  transition:opacity .16s!important;
+}
+.links-screen.is-active .magnifier{width:170px!important;height:170px!important}
+@media(max-width:900px){.links-screen.is-active .magnifier{width:148px!important;height:148px!important}}
