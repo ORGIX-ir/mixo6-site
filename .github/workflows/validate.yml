@@ -123,7 +123,23 @@ jobs:
 
               await navigate('links');
               await page.locator('.portal-project').hover();
-              await page.waitForFunction(() => document.querySelector('.magnifier')?.classList.contains('has-target'), { timeout: 3000 });
+              try {
+                await page.waitForFunction(() => document.querySelector('.magnifier')?.classList.contains('has-target'), { timeout: 3000 });
+              } catch (error) {
+                const diagnostics = await page.evaluate(() => {
+                  const link = document.querySelector('.portal-project');
+                  const rect = link.getBoundingClientRect();
+                  const hit = document.elementFromPoint(rect.left + rect.width/2, rect.top + rect.height/2);
+                  return {
+                    linksActive: document.querySelector('.links-screen')?.classList.contains('is-active'),
+                    sourceHover: link.matches(':hover'),
+                    hitClass: hit?.className || hit?.tagName,
+                    magnifierClass: document.querySelector('.magnifier')?.className,
+                    mirroredLinks: document.querySelectorAll('#magnifier-view a').length
+                  };
+                });
+                throw new Error('Magnifier did not activate: ' + JSON.stringify({message:error.message,diagnostics,pageErrors:errors}));
+              }
               const lensText = await page.locator('#magnifier-view').innerText();
               const lensCheck = await page.evaluate(() => {
                 const source = document.querySelector('.links-wall');
