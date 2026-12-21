@@ -143,6 +143,8 @@
         const property=computed.item(i);
         clone.style.setProperty(property,computed.getPropertyValue(property),'important');
       }
+      /* The mirrored DOM must never intercept the pointer from the real link underneath. */
+      clone.style.setProperty('pointer-events','none','important');
       const sourceChildren=source.children,cloneChildren=clone.children;
       for(let i=0;i<Math.min(sourceChildren.length,cloneChildren.length);i++){
         copyComputedTree(sourceChildren[i],cloneChildren[i]);

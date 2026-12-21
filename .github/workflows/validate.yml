@@ -146,13 +146,14 @@ jobs:
                   mirrorWidth: parseFloat(mirror.style.width),
                   centerError: Math.hypot(mappedX - (viewRect.left + viewRect.width / 2), mappedY - (viewRect.top + viewRect.height / 2)),
                   targetFilter: getComputedStyle(targetMirror).filter,
+                  targetPointerEvents: getComputedStyle(targetMirror).pointerEvents,
                   generatedCard: mirror.querySelectorAll('.magnifier-live-card').length,
                   lensSize: magnifier.getBoundingClientRect().width
                 };
               });
               if (lensCheck.portals !== 3 || lensCheck.scaleX < 1.59 || lensCheck.scaleY < 1.59 ||
                   Math.abs(lensCheck.sourceWidth - lensCheck.mirrorWidth) > 1 ||
-                  lensCheck.centerError > 2 || lensCheck.targetFilter !== 'none' ||
+                  lensCheck.centerError > 2 || lensCheck.targetFilter !== 'none' || lensCheck.targetPointerEvents !== 'none' ||
                   lensCheck.generatedCard !== 0 || lensCheck.lensSize < 155 ||
                   !lensText.includes('RTX GAME')) {
                 throw new Error('Live magnifier alignment failed: ' + JSON.stringify(lensCheck));
