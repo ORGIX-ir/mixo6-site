@@ -124,7 +124,8 @@ jobs:
                 throw new Error('Tonearm should remain raised until Play is pressed');
               }
               await page.locator('#play-toggle').click();
-              await page.waitForFunction(() => document.querySelector('#loaded-record')?.classList.contains('is-playing'), { timeout: 3000 });\n              await page.waitForTimeout(750);
+              await page.waitForFunction(() => document.querySelector('#loaded-record')?.classList.contains('is-playing'), { timeout: 3000 });
+              await page.waitForTimeout(750);
               const music = await page.evaluate(() => {
                 const disc = document.querySelector('#loaded-record');
                 const needle = document.querySelector('.arm-needle').getBoundingClientRect();
