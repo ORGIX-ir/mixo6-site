@@ -19,7 +19,8 @@
   let active='home',busy=false,selectedTrack=0,loadedTrack=null;
   const persian=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
   function navUpdate(){
-    $$('.nav-link').forEach(b=>{const on=b.dataset.go===active;b.classList.toggle('is-active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+    document.body.classList.toggle('is-home',active==='home');
+    $('.nav-link').forEach(b=>{const on=b.dataset.go===active;b.classList.toggle('is-active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     const i=screens.indexOf(active)+1;$('#screen-counter').textContent=persian(i)+' / '+persian(screens.length);$('#prev-screen').disabled=i===1;$('#next-screen').disabled=i===screens.length;
   }
   function showScreen(name){

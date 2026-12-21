@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d1b">
-  <meta name="description" content="MiXO 6 — اتاق شخصی میکسو">
-  <title>MiXO 6 — اتاق میکسو</title>
+  <meta name="description" content="MiXO 6">
+  <title>MiXO 6</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
   <div class="wipe" aria-hidden="true"></div>
   <div class="shell">
     <header class="topbar">
-      <button class="brand" data-go="home" aria-label="بازگشت به اتاق"><span class="brand-mark"><i></i><i></i><i></i></span><b>MiXO <em>6</em></b></button>
+      <button class="brand" data-go="home" aria-label="بازگشت به اتاق"><b>MiXO <em>6</em></b></button>
       <nav class="main-nav" aria-label="بخش‌ها">
         <button class="nav-link is-active" data-go="home">اتاق من</button>
         <button class="nav-link" data-go="setup">سیستم</button>
-        <button class="nav-link" data-go="games">بازی‌ها</button>
+        <button class="nav-link" data-go="games">GAMES</button>
         <button class="nav-link" data-go="music">موزیک</button>
         <button class="nav-link" data-go="ping">پینگ</button>
         <button class="nav-link" data-go="links">لینک‌ها</button>
@@ -30,18 +30,15 @@
 
     <main class="viewport" id="viewport">
       <section class="screen home-screen is-active" data-screen="home" aria-hidden="false">
-        <div class="home-heading">
-          <div><span class="welcome"><i></i> خوش اومدی</span><h1>اتاق <em>میکسـو</em></h1></div>
-          <p>روی وسایل اتاق کلیک کن و بچرخ.</p>
-        </div>
+        <div class="home-heading"><span class="welcome"><i></i> خوش اومدی</span></div>
         <div class="room-stage" aria-label="اتاق تعاملی MiXO 6">
           <img class="room-art" src="./assets/mixo-room.webp" alt="اتاق شبانه‌ی MiXO 6 با قفسه‌ی بازی‌ها، میز کامپیوتر و صفحه‌گردان">
-          <button class="hotspot hs-games" data-go="games" aria-label="باز کردن قفسه‌ی بازی‌ها"><span>قفسه‌ی بازی‌ها</span></button>
-          <button class="hotspot hs-ping" data-go="ping" aria-label="باز کردن بخش پینگ"><span>پینگ</span></button>
-          <button class="hotspot hs-links" data-go="links" aria-label="باز کردن لینک‌ها"><span>لینک‌ها</span></button>
-          <button class="hotspot hs-setup" data-go="setup" aria-label="باز کردن مشخصات سیستم از روی مانیتور"><span>سیستم من</span></button>
-          <button class="hotspot hs-case" data-go="setup" aria-label="باز کردن مشخصات سیستم از روی کیس"><span>قطعات سیستم</span></button>
-          <button class="hotspot hs-music" data-go="music" aria-label="باز کردن صفحه‌گردان موسیقی"><span>موزیک</span></button>
+          <button class="hotspot hs-games" data-go="games" aria-label="قفسه‌ی بازی‌ها" title="GAMES"><span>GAMES</span></button>
+          <button class="hotspot hs-ping" data-go="ping" aria-label="نمایشگر پینگ روی دیوار" title="پینگ"><span>پینگ</span></button>
+          <button class="hotspot hs-links" data-go="links" aria-label="تابلوی لینک‌ها روی دیوار راست" title="لینک‌ها"><span>لینک‌ها</span></button>
+          <button class="hotspot hs-setup" data-go="setup" aria-label="مانیتور سیستم" title="سیستم من"><span>سیستم من</span></button>
+          <button class="hotspot hs-case" data-go="setup" aria-label="کیس سیستم" title="قطعات سیستم"><span>سیستم من</span></button>
+          <button class="hotspot hs-music" data-go="music" aria-label="گرامافون روی میز" title="موزیک"><span>موزیک</span></button>
         </div>
       </section>
 
@@ -73,7 +70,7 @@
       </section>
 
       <section class="screen games-screen" data-screen="games" aria-hidden="true">
-        <div class="section-top"><button class="back-room" data-go="home">↶ برگشت به اتاق</button><h2>قفسه‌ی <em>بازی‌ها</em></h2></div>
+        <div class="section-top"><button class="back-room" data-go="home">↶ برگشت به اتاق</button><h2 class="games-heading">GAMES</h2></div>
         <div class="game-cabinet">
           <div class="cabinet-top"></div>
           <div class="game-shelf">

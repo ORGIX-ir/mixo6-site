@@ -29,12 +29,12 @@ jobs:
           from pathlib import Path
           source = Path("assets/_room-source")
           parts = sorted(source.glob("part-*.txt"))
-          if len(parts) != 8:
-              raise SystemExit(f"Expected 8 room-image chunks, got {len(parts)}")
+          if len(parts) != 9:
+              raise SystemExit(f"Expected 9 room-image chunks, got {len(parts)}")
           encoded = "".join(p.read_text(encoding="ascii").strip() for p in parts)
           image = base64.b64decode(encoded, validate=True)
-          if len(image) != 48362 or image[:4] != b"RIFF" or image[8:12] != b"WEBP":
-              raise SystemExit("Room artwork failed WebP validation")
+          if len(image) != 62242 or image[:4] != b"RIFF" or image[8:12] != b"WEBP":
+              raise SystemExit(f"Room artwork failed WebP validation: {len(image)} bytes")
           target = Path("assets/mixo-room.webp")
           target.write_bytes(image)
           shutil.rmtree(source)
