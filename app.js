@@ -20,7 +20,7 @@
   const persian=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
   function navUpdate(){
     document.body.classList.toggle('is-home',active==='home');
-    $('.nav-link').forEach(b=>{const on=b.dataset.go===active;b.classList.toggle('is-active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+    $$('.nav-link').forEach(b=>{const on=b.dataset.go===active;b.classList.toggle('is-active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     const i=screens.indexOf(active)+1;$('#screen-counter').textContent=persian(i)+' / '+persian(screens.length);$('#prev-screen').disabled=i===1;$('#next-screen').disabled=i===screens.length;
   }
   function showScreen(name){
@@ -34,7 +34,7 @@
   function embedUrl(t,autoplay){return 'https://w.soundcloud.com/player/?url='+encodeURIComponent(t.url)+'&color=%237b83f5&auto_play='+(autoplay?'true':'false')+'&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false'}
   function setSelectedTrack(index){
     const t=tracks[index];if(!t)return;selectedTrack=index;
-    $$('.record-choice').forEach(b=>{const on=Number(b.dataset.track)===index;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on))});
+    $$$('.record-choice').forEach(b=>{const on=Number(b.dataset.track)===index;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on))});
     $('#deck-song-title').textContent=t.title;$('#deck-artist').textContent=t.artist;$('#load-disc').disabled=false;
     $('#load-disc').textContent=loadedTrack===null?'گذاشتن دیسک روی صفحه':'تعویض دیسک';
   }
@@ -65,7 +65,7 @@
   }
   function choosePart(id){
     const p=parts[id];if(!p)return;
-    $$('.part').forEach(b=>{const on=b.dataset.part===id;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on))});
+    $$$('.part').forEach(b=>{const on=b.dataset.part===id;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on))});
     $('#part-type').textContent=p.type;$('#part-name').textContent=p.name;$('#part-desc').textContent=p.desc;
     $('#part-specs').replaceChildren(...p.specs.map(s=>{const el=document.createElement('b');el.textContent=s;return el}));
   }
@@ -158,33 +158,14 @@
   }
 
   function wire(){
-    $$('[data-go]').forEach(b=>b.addEventListener('click',()=>{showScreen(b.dataset.go);$('.main-nav').classList.remove('is-open');$('#menu-toggle').classList.remove('is-open');$('#menu-toggle').setAttribute('aria-expanded','false')}));
+    $$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{showScreen(b.dataset.go);$('.main-nav').classList.remove('is-open');$('#menu-toggle').classList.remove('is-open');$('#menu-toggle').setAttribute('aria-expanded','false')}));
     $('#prev-screen').addEventListener('click',()=>move(-1));$('#next-screen').addEventListener('click',()=>move(1));
     $('#menu-toggle').addEventListener('click',()=>{const open=!$('.main-nav').classList.contains('is-open');$('.main-nav').classList.toggle('is-open',open);$('#menu-toggle').classList.toggle('is-open',open);$('#menu-toggle').setAttribute('aria-expanded',String(open))});
     document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='Escape'){$('.main-nav').classList.remove('is-open');$('#menu-toggle').classList.remove('is-open');$('#menu-toggle').setAttribute('aria-expanded','false')}else if(!e.target.closest('button,a,input,textarea')&&(e.key==='ArrowLeft'||e.key==='PageDown'))move(1);else if(!e.target.closest('button,a,input,textarea')&&(e.key==='ArrowRight'||e.key==='PageUp'))move(-1)});
-    $$('.part').forEach(b=>b.addEventListener('click',()=>choosePart(b.dataset.part)));
+    $$$('.part').forEach(b=>b.addEventListener('click',()=>choosePart(b.dataset.part)));
     window.addEventListener('resize',()=>{if(innerWidth>900){$('.main-nav').classList.remove('is-open');$('#menu-toggle').classList.remove('is-open');$('#menu-toggle').setAttribute('aria-expanded','false')}});
     wireMusic();wireEyes();
   }
-  async function loadRoomArtwork(){
-    const image=$('.room-stage .room-art');
-    if(!image)return;
-    try{
-      const names=Array.from({length:9},(_,i)=>'part-'+String(i).padStart(2,'0')+'.txt');
-      const responses=await Promise.all(names.map(name=>fetch('./assets/room-source/'+name+'?v=20261221',{cache:'no-store'})));
-      if(responses.some(response=>!response.ok))throw new Error('Room image pieces could not be loaded');
-      const encoded=(await Promise.all(responses.map(response=>response.text()))).join('').replace(/\\s+/g,'');
-      const raw=atob(encoded);
-      const bytes=new Uint8Array(raw.length);
-      for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-      if(bytes.length!==62242||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP')throw new Error('Room image validation failed');
-      const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
-      const previous=image.dataset.roomBlobUrl;
-      image.addEventListener('load',()=>{if(previous)URL.revokeObjectURL(previous)},{once:true});
-      image.dataset.roomBlobUrl=url;
-      image.src=url;
-    }catch(error){console.warn('MiXO room artwork fallback:',error)}
-  }
-  function boot(){navUpdate();wire();setSelectedTrack(0);loadRoomArtwork()}
+  function boot(){navUpdate();wire();setSelectedTrack(0)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
