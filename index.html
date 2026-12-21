@@ -15,7 +15,7 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="wipe" aria-hidden="true"></div>
   <div class="shell">
-    <header class="topbar">
+    <header class="topbar glass-nav">
       <button class="brand" data-go="home" aria-label="بازگشت به اتاق"><b>MiXO <em>6</em></b></button>
       <nav class="main-nav" aria-label="بخش‌ها">
         <button class="nav-link is-active" data-go="home">اتاق من</button>
@@ -32,7 +32,7 @@
       <section class="screen home-screen is-active" data-screen="home" aria-hidden="false">
         <div class="home-heading"><span class="welcome"><i></i> خوش اومدی</span></div>
         <div class="room-stage" aria-label="اتاق تعاملی MiXO 6">
-          <img class="room-art" src="./assets/mixo-room.webp?v=20261221-3" alt="اتاق شبانه‌ی MiXO 6 با قفسه‌ی بازی‌ها، میز کامپیوتر و صفحه‌گردان">
+          <img class="room-art" src="./assets/mixo-room-original.webp?v=20261221-4" alt="اتاق شبانه‌ی MiXO 6 با قفسه‌ی بازی‌ها، میز کامپیوتر و صفحه‌گردان">
           <button class="hotspot hs-games" data-go="games" aria-label="قفسه‌ی بازی‌ها" title="GAMES"><span>GAMES</span></button>
           <button class="hotspot hs-ping" data-go="ping" aria-label="نمایشگر پینگ روی دیوار" title="پینگ"><span>پینگ</span></button>
           <button class="hotspot hs-links" data-go="links" aria-label="تابلوی لینک‌ها روی دیوار راست" title="لینک‌ها"><span>لینک‌ها</span></button>
@@ -114,7 +114,7 @@
                     <div class="spindle"></div>
                   </div></div>
                 </div>
-                <div class="tonearm"><div class="arm-pivot"><i></i></div><div class="arm-bar"></div><div class="arm-head"><i></i></div><div class="arm-needle"></div></div>
+                <div class="tonearm"><div class="arm-pivot"><i></i></div><div class="tonearm-arm"><div class="arm-bar"></div><div class="arm-head"><i></i></div><div class="arm-needle"></div></div></div>
                 <div class="deck-controls"><div class="control-knob control-speed"><i></i></div><div class="control-knob control-pitch"><i></i></div><div class="control-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
               </div>
               </div>
@@ -132,7 +132,7 @@
       <section class="screen ping-screen" data-screen="ping" aria-hidden="true">
         <div class="section-top"><button class="back-room" data-go="home">↶ برگشت به اتاق</button><h2>نبضِ <em>اتصال</em></h2></div>
         <div class="ping-stage">
-          <div class="ping-camera">
+          <div class="ping-camera-window"><div class="ping-camera">
             <svg class="ping-chart" viewBox="0 0 1100 420" role="img" aria-label="نمودار نمایشی بالا و پایین رفتن پینگ">
               <defs><linearGradient id="pingLine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#74e8e0"/><stop offset=".5" stop-color="#879aff"/><stop offset="1" stop-color="#c9a7ff"/></linearGradient><filter id="pingGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
               <g class="chart-grid"><path d="M30 70H1070M30 155H1070M30 240H1070M30 325H1070"/><path d="M120 35V370M330 35V370M540 35V370M750 35V370M960 35V370"/></g>
@@ -140,7 +140,7 @@
               <path class="chart-line" d="M30 291C82 275 105 170 165 195S237 280 282 230S351 88 415 135S503 263 565 196S660 83 715 124S794 250 858 196S947 116 1002 147S1042 177 1070 72"/>
               <circle class="chart-point" cx="1070" cy="72" r="8"/>
             </svg>
-          </div>
+          </div></div>
           <div class="ping-stats">
             <div class="ping-number"><span>Ping</span><strong>۱۱۰ <i>—</i> ۲۲۰</strong><small>ms</small></div>
             <div class="jitter-number"><span>Jitter</span><strong>۱۲۰ <i>—</i> ۶۰ <small>ms</small></strong></div>
