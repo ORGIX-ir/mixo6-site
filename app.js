@@ -135,41 +135,92 @@
   function wireEyes(){
     const layer=$('#eye-layer'),magnifier=$('#magnifier'),page=$('.links-screen'),view=$('#magnifier-view'),wall=$('.links-wall');
     let lensScene=null,lastTarget=null;
-    const lensScale=1.32;
-    function magnify(event,target){
-      const sourceRect=wall.getBoundingClientRect(),lensSize=magnifier.clientWidth||168;
-      const links=$$('[data-eye-link]',wall),targetIndex=links.indexOf(target);
-      if(!lensScene){
-        lensScene=wall.cloneNode(true);
-        lensScene.classList.add('magnified-wall');
-        lensScene.setAttribute('aria-hidden','true');
-        lensScene.querySelectorAll('a').forEach(a=>{
-          a.removeAttribute('href');a.removeAttribute('data-eye-link');a.removeAttribute('aria-label');a.setAttribute('tabindex','-1');
-        });
-        view.replaceChildren(lensScene);
+    const lensScale=1.6;
+
+    function copyComputedTree(source,clone){
+      const computed=window.getComputedStyle(source);
+      for(let i=0;i<computed.length;i++){
+        const property=computed.item(i);
+        clone.style.setProperty(property,computed.getPropertyValue(property),'important');
       }
+      const sourceChildren=source.children,cloneChildren=clone.children;
+      for(let i=0;i<Math.min(sourceChildren.length,cloneChildren.length);i++){
+        copyComputedTree(sourceChildren[i],cloneChildren[i]);
+      }
+    }
+
+    function createLensScene(){
+      lensScene=wall.cloneNode(true);
+      lensScene.classList.add('magnified-wall');
+      lensScene.setAttribute('aria-hidden','true');
+      lensScene.querySelectorAll('a').forEach(a=>{
+        a.removeAttribute('href');
+        a.removeAttribute('target');
+        a.removeAttribute('rel');
+        a.removeAttribute('data-eye-link');
+        a.removeAttribute('aria-label');
+        a.setAttribute('tabindex','-1');
+      });
+      view.replaceChildren(lensScene);
+    }
+
+    function magnify(event,target){
+      const sourceRect=wall.getBoundingClientRect();
+      if(!lensScene)createLensScene();
+
       if(target!==lastTarget){
-        lensScene.querySelectorAll('.portal').forEach((a,i)=>a.classList.toggle('is-magnified',i===targetIndex));
+        copyComputedTree(wall,lensScene);
         lastTarget=target;
       }
-      const x=lensSize/2-(event.clientX-sourceRect.left)*lensScale;
-      const y=lensSize/2-(event.clientY-sourceRect.top)*lensScale;
-      lensScene.style.width=sourceRect.width+'px';lensScene.style.height=sourceRect.height+'px';lensScene.style.minHeight='0';
-      lensScene.style.transform='translate('+x+'px,'+y+'px) scale('+lensScale+')';
-      lensScene.style.transformOrigin='0 0';
+
+      const lensLinks=$('a',lensScene);
+      const sourceLinks=$('[data-eye-link]',wall);
+      const targetIndex=sourceLinks.indexOf(target);
+      lensLinks.forEach((link,index)=>link.classList.toggle('is-lens-hover',index===targetIndex));
+
+      const viewRect=view.getBoundingClientRect();
+      const x=viewRect.width/2-(event.clientX-sourceRect.left)*lensScale;
+      const y=viewRect.height/2-(event.clientY-sourceRect.top)*lensScale;
+
+      /* The clone keeps the wall's exact live layout; only its viewport position and scale change. */
+      lensScene.style.setProperty('position','absolute','important');
+      lensScene.style.setProperty('left','0px','important');
+      lensScene.style.setProperty('top','0px','important');
+      lensScene.style.setProperty('right','auto','important');
+      lensScene.style.setProperty('bottom','auto','important');
+      lensScene.style.setProperty('width',sourceRect.width+'px','important');
+      lensScene.style.setProperty('height',sourceRect.height+'px','important');
+      lensScene.style.setProperty('min-height','0px','important');
+      lensScene.style.setProperty('max-width','none','important');
+      lensScene.style.setProperty('max-height','none','important');
+      lensScene.style.setProperty('margin','0px','important');
+      lensScene.style.setProperty('overflow','visible','important');
+      lensScene.style.setProperty('transform-origin','0 0','important');
+      lensScene.style.setProperty('transform','translate3d('+x+'px, '+y+'px, 0) scale('+lensScale+')','important');
       magnifier.classList.add('has-target');
     }
+
     function clearLens(){
       lastTarget=null;lensScene=null;view.replaceChildren();
-      magnifier.classList.remove('has-target');magnifier.style.opacity='0';magnifier.style.transform='translate(-50%,-50%)';
+      magnifier.classList.remove('has-target');
+      magnifier.style.opacity='0';
+      magnifier.style.transform='translate(-50%,-50%)';
+      delete magnifier.dataset.pointerX;
+      delete magnifier.dataset.pointerY;
     }
+
     page.addEventListener('pointermove',e=>{
       const target=e.target.closest('[data-eye-link]');
       if(!target){clearLens();return}
-      magnifier.style.left=e.clientX+'px';magnifier.style.top=e.clientY+'px';magnifier.style.opacity='1';magnifier.style.transform='translate(-50%,-50%)';
+      magnifier.style.left=e.clientX+'px';
+      magnifier.style.top=e.clientY+'px';
+      magnifier.style.opacity='1';
+      magnifier.style.transform='translate(-50%,-50%)';
+      magnifier.dataset.pointerX=String(e.clientX);
+      magnifier.dataset.pointerY=String(e.clientY);
       magnify(e,target);
       const rect=page.getBoundingClientRect(),nx=(e.clientX-rect.left)/rect.width-.5,ny=(e.clientY-rect.top)/rect.height-.5;
-      $$('.eye .pupil',layer).forEach((p,i)=>{
+      $('.eye .pupil',layer).forEach((p,i)=>{
         const shift=(i%3+1)*1.8;p.style.translate=(nx*shift*2)+'px '+(ny*shift)+'px';
       });
     });
@@ -185,7 +236,6 @@
     });
     window.addEventListener('resize',clearLens);
   }
-
   let pingFrame=0,pingStarted=false;
   function stopPingSequence(){
     if(pingFrame)cancelAnimationFrame(pingFrame);

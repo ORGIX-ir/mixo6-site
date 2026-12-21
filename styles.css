@@ -1027,3 +1027,49 @@ body.is-home .hotspot.hs-music{left:23.1%!important;top:49.4%!important;width:11
 }
 .links-screen.is-active .magnifier{width:170px!important;height:170px!important}
 @media(max-width:900px){.links-screen.is-active .magnifier{width:148px!important;height:148px!important}}
+
+
+/* Final room hotspots: each hit area follows its visible object in the room artwork. */
+body.is-home .hotspot.hs-games{left:6.6%!important;top:15.1%!important;width:12.9%!important;height:78.2%!important}
+body.is-home .hotspot.hs-ping{left:72.3%!important;top:24.3%!important;width:11.1%!important;height:13.2%!important}
+body.is-home .hotspot.hs-links{left:88.8%!important;top:8.3%!important;width:10%!important;height:42.7%!important}
+body.is-home .hotspot.hs-setup{left:43.7%!important;top:48.7%!important;width:18.8%!important;height:19.8%!important}
+body.is-home .hotspot.hs-case{left:71.1%!important;top:44.6%!important;width:10%!important;height:22.7%!important}
+body.is-home .hotspot.hs-music{left:27%!important;top:49.5%!important;width:12.5%!important;height:18.5%!important}
+
+/* A real continuous lens: the live page content is mirrored at the pointer position. */
+.links-screen.is-active .magnifier,
+.links-screen.is-active:hover .magnifier{width:170px!important;height:170px!important;transform:translate(-50%,-50%)!important;transition:opacity .16s!important}
+.magnifier-lens{inset:10px!important;overflow:hidden!important}
+.magnifier-view{
+  position:absolute!important;inset:0!important;display:block!important;
+  overflow:hidden!important;border-radius:50%!important;
+  background:rgba(9,16,30,.06)!important;pointer-events:none!important;
+}
+.magnifier-view .magnified-wall{
+  position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto;height:auto;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;gap:clamp(26px,8vw,130px)!important;perspective:none!important;
+  overflow:visible!important;transform-origin:0 0!important;pointer-events:none!important;
+}
+.magnifier-view .magnified-wall .portal{
+  flex:none!important;width:auto!important;height:auto!important;min-width:145px!important;max-width:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;opacity:.13!important;filter:blur(1.4px)!important;
+  transform:scale(.78) rotate(var(--tilt,0deg))!important;transition:none!important;
+  pointer-events:none!important;
+}
+.magnifier-view .magnified-wall .portal.is-lens-hover{
+  opacity:1!important;filter:none!important;transform:scale(1.08) rotate(0)!important;
+  color:#f4f6ff!important;text-shadow:0 0 18px rgba(120,229,223,.4)!important;
+}
+.magnifier-view .magnified-wall .portal .portal-symbol{
+  width:76px!important;height:76px!important;border-radius:24px!important;font-size:32px!important;
+}
+.magnifier-view .magnified-wall .portal>span:nth-child(2){font-size:17px!important;line-height:normal!important;white-space:nowrap!important}
+.magnifier-view .magnified-wall .portal small{font-size:12px!important;line-height:normal!important}
+@media(max-width:900px){
+  .links-screen.is-active .magnifier,
+  .links-screen.is-active:hover .magnifier{width:148px!important;height:148px!important}
+}

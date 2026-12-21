@@ -81,6 +81,28 @@ jobs:
               if (home.screen !== 'home' || home.imageWidth < 1000 || home.hotspots !== 6 || home.roomWidth < 900 || home.roomHeight < 500 || !home.navBlur.includes('blur') || !home.roomTitle.includes('اتاق شبانه')) {
                 throw new Error('Home screen did not render correctly: ' + JSON.stringify(home));
               }
+              const hotspotGeometry = await page.evaluate(() => {
+                const stage = document.querySelector('.room-stage').getBoundingClientRect();
+                return Object.fromEntries(['games','ping','links','setup','case','music'].map(name => {
+                  const rect = document.querySelector('.hotspot.hs-' + name).getBoundingClientRect();
+                  return [name, [
+                    (rect.left-stage.left)/stage.width,
+                    (rect.top-stage.top)/stage.height,
+                    rect.width/stage.width,
+                    rect.height/stage.height
+                  ]];
+                }));
+              });
+              const expectedHotspots = {
+                games:[.066,.151,.129,.782], ping:[.723,.243,.111,.132],
+                links:[.888,.083,.100,.427], setup:[.437,.487,.188,.198],
+                case:[.711,.446,.100,.227], music:[.270,.495,.125,.185]
+              };
+              for (const [name, expected] of Object.entries(expectedHotspots)) {
+                if (hotspotGeometry[name].some((value,index) => Math.abs(value-expected[index]) > .003)) {
+                  throw new Error('Room hotspot misalignment: ' + name + ' ' + JSON.stringify(hotspotGeometry[name]));
+                }
+              }
 
               await navigate('games');
 
@@ -102,11 +124,38 @@ jobs:
               await navigate('links');
               await page.locator('.portal-project').hover();
               await page.waitForFunction(() => document.querySelector('.magnifier')?.classList.contains('has-target'), { timeout: 3000 });
-              const lens = await page.locator('#magnifier-view .magnified-wall').count();
-              const lensText = await page.locator('#magnifier-view .portal.is-magnified').innerText();
-              const lensSize = await page.locator('.magnifier').evaluate(el => el.getBoundingClientRect().width);
-              if (lens !== 1 || !lensText.includes('RTX GAME') || lensSize < 155) {
-                throw new Error('Magnifier diagnostics: ' + JSON.stringify({ lens, lensText, lensSize, view: await page.locator('#magnifier-view').evaluate(el => ({width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height, html: el.innerHTML.slice(0, 500)})), lensClass: await page.locator('.magnifier').getAttribute('class') }));
+              const lensText = await page.locator('#magnifier-view').innerText();
+              const lensCheck = await page.evaluate(() => {
+                const source = document.querySelector('.links-wall');
+                const mirror = document.querySelector('#magnifier-view .magnified-wall');
+                const view = document.querySelector('#magnifier-view');
+                const magnifier = document.querySelector('.magnifier');
+                const sourceRect = source.getBoundingClientRect();
+                const viewRect = view.getBoundingClientRect();
+                const matrix = new DOMMatrixReadOnly(getComputedStyle(mirror).transform);
+                const pointerX = Number(magnifier.dataset.pointerX);
+                const pointerY = Number(magnifier.dataset.pointerY);
+                const mappedX = viewRect.left + matrix.a * (pointerX - sourceRect.left) + matrix.e;
+                const mappedY = viewRect.top + matrix.d * (pointerY - sourceRect.top) + matrix.f;
+                const targetMirror = mirror.querySelector('.portal-project');
+                return {
+                  portals: mirror.querySelectorAll('.portal').length,
+                  scaleX: matrix.a,
+                  scaleY: matrix.d,
+                  sourceWidth: sourceRect.width,
+                  mirrorWidth: parseFloat(mirror.style.width),
+                  centerError: Math.hypot(mappedX - (viewRect.left + viewRect.width / 2), mappedY - (viewRect.top + viewRect.height / 2)),
+                  targetFilter: getComputedStyle(targetMirror).filter,
+                  generatedCard: mirror.querySelectorAll('.magnifier-live-card').length,
+                  lensSize: magnifier.getBoundingClientRect().width
+                };
+              });
+              if (lensCheck.portals !== 3 || lensCheck.scaleX < 1.59 || lensCheck.scaleY < 1.59 ||
+                  Math.abs(lensCheck.sourceWidth - lensCheck.mirrorWidth) > 1 ||
+                  lensCheck.centerError > 2 || lensCheck.targetFilter !== 'none' ||
+                  lensCheck.generatedCard !== 0 || lensCheck.lensSize < 155 ||
+                  !lensText.includes('RTX GAME')) {
+                throw new Error('Live magnifier alignment failed: ' + JSON.stringify(lensCheck));
               }
 
               await navigate('music');
@@ -151,7 +200,7 @@ jobs:
               await page.locator('#eject-disc').click();
               if (!(await page.locator('#play-toggle').isDisabled())) throw new Error('Eject did not reset the player');
               if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-              console.log('MiXO browser test passed: room, glass navigation, component selection, tracked ping, true magnifier, vinyl colors, drag-and-drop loading, playback rotation, aligned tonearm and eject.');
+              console.log('MiXO browser test passed: aligned room hotspots, continuous live magnifier, games, setup, ping, vinyl drag/drop, playback and tonearm.');
             } finally {
               await browser.close();
             }
