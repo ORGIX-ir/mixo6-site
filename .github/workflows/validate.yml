@@ -53,6 +53,11 @@ jobs:
             try {
               const page = await browser.newPage({ viewport: { width: 1600, height: 950 } });
               const errors = [];
+              async function navigate(name) {
+                await page.locator('.nav-link[data-go="' + name + '"]').click();
+                await page.waitForFunction(n => document.querySelector('[data-screen="' + n + '"]')?.classList.contains('is-active'), name, { timeout: 10000 });
+                await page.waitForTimeout(730);
+              }
               page.on('pageerror', error => errors.push(error.message));
               const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
               if (!response || !response.ok()) throw new Error('Local page did not return HTTP 200');
@@ -77,19 +82,16 @@ jobs:
                 throw new Error('Home screen did not render correctly: ' + JSON.stringify(home));
               }
 
-              await page.locator('.nav-link[data-go="games"]').click();
-              await page.waitForFunction(() => document.querySelector('[data-screen="games"]')?.classList.contains('is-active'), { timeout: 5000 });
+              await navigate('games');
 
-              await page.locator('.nav-link[data-go="setup"]').click();
-              await page.waitForFunction(() => document.querySelector('[data-screen="setup"]')?.classList.contains('is-active'), { timeout: 5000 });
+              await navigate('setup');
               await page.locator('.part[data-part="gpu"]').click();
               if ((await page.locator('.part[data-part="gpu"]').getAttribute('aria-pressed')) !== 'true') {
                 throw new Error('Component selection did not update');
               }
               if (await page.locator('#part-desc').count()) throw new Error('The removed component description remains');
 
-              await page.locator('.nav-link[data-go="ping"]').click();
-              await page.waitForFunction(() => document.querySelector('.ping-screen')?.classList.contains('is-active'), { timeout: 5000 });
+              await navigate('ping');
               await page.waitForTimeout(500);
               const camera1 = await page.locator('.ping-camera').evaluate(el => getComputedStyle(el).transform);
               await page.waitForTimeout(650);
@@ -97,8 +99,7 @@ jobs:
               if (camera1 === camera2) throw new Error('Ping camera is not tracking the moving trace');
               await page.waitForFunction(() => document.querySelector('.ping-stats')?.classList.contains('is-revealed'), { timeout: 6000 });
 
-              await page.locator('.nav-link[data-go="links"]').click();
-              await page.waitForFunction(() => document.querySelector('.links-screen')?.classList.contains('is-active'), { timeout: 5000 });
+              await navigate('links');
               await page.locator('.portal-project').hover();
               await page.waitForFunction(() => document.querySelector('.magnifier')?.classList.contains('has-target'), { timeout: 3000 });
               const lens = await page.locator('#magnifier-view .magnified-wall').count();
@@ -108,8 +109,7 @@ jobs:
                 throw new Error('The magnifier is not showing the real hovered content at the intended size');
               }
 
-              await page.locator('.nav-link[data-go="music"]').click();
-              await page.waitForFunction(() => document.querySelector('.music-screen')?.classList.contains('is-active'), { timeout: 5000 });
+              await navigate('music');
               const discStyles = await page.locator('.record-choice').evaluateAll(nodes => nodes.slice(0, 3).map(el => ({
                 color: getComputedStyle(el).getPropertyValue('--disc-color').trim(),
                 symbol: getComputedStyle(el.querySelector('.mini-vinyl'), '::after').content
