@@ -36,7 +36,7 @@ jobs:
           assert len(image) == 62242, f"Unexpected uploaded room image size: {len(image)}"
           assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", "Invalid room WebP"
           html = Path("index.html").read_text(encoding="utf-8")
-          assert 'src="./assets/mixo-room.webp?v=20261221-3"' in html
+          assert 'src="./assets/mixo-room.webp?v=20261221-6"' in html
           print("New MiXO room image is present and referenced.")
           PY
       - name: Browser smoke test
