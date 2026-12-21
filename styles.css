@@ -1009,3 +1009,12 @@ body.is-home .hotspot.hs-music{left:23.1%!important;top:49.4%!important;width:11
 .record-center{background:linear-gradient(145deg,var(--disc-color,#8376cf),var(--disc-accent,#d2bff9))!important;color:#111a2d!important}
 .record-center b{font-size:18px!important;font-weight:900!important}
 @media(max-width:560px){.tonearm{inset:0!important;width:100%!important;height:100%!important}.arm-pivot{left:calc(83% - 18px)!important;top:calc(13% - 18px)!important;width:36px!important;height:36px!important}.arm-bar{height:58%!important;width:6px!important}.arm-head{width:31px!important;height:18px!important}.arm-needle{bottom:-19px!important;height:15px!important}.mini-vinyl:after{font-size:12px!important}}
+
+/* Final tonearm landing geometry: stylus touches the outer groove, with one continuous pivot/arm/head. */
+.tonearm-arm{transform:rotate(5deg)!important}
+.tonearm.is-engaged .tonearm-arm{transform:rotate(55deg)!important}
+.arm-bar{height:61%!important}
+@media(max-width:560px){
+  .arm-bar{height:38%!important}
+  .tonearm.is-engaged .tonearm-arm{transform:rotate(0deg)!important}
+}

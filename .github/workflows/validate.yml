@@ -39,7 +39,7 @@ jobs:
           assert 'src="./assets/mixo-room.webp?v=20261221-6"' in html
           print("New MiXO room image is present and referenced.")
           PY
-      - name: Browser smoke test
+      - name: Browser interaction regression test
         run: |
           npm install --no-save playwright
           npx playwright install chromium
@@ -60,21 +60,93 @@ jobs:
                 const image = document.querySelector('.room-art');
                 return image && image.complete && image.naturalWidth > 0;
               }, { timeout: 10000 });
-              const home = await page.evaluate(() => ({
-                active: document.querySelector('.screen.is-active')?.dataset.screen,
-                homeMode: document.body.classList.contains('is-home'),
-                imageWidth: document.querySelector('.room-art')?.naturalWidth,
-                hotspots: document.querySelectorAll('.hotspot').length,
-                roomWidth: document.querySelector('.room-stage')?.getBoundingClientRect().width,
-                roomHeight: document.querySelector('.room-stage')?.getBoundingClientRect().height
-              }));
-              if (home.active !== 'home' || !home.homeMode || home.imageWidth < 1000 || home.hotspots < 5 || home.roomWidth < 900 || home.roomHeight < 500) {
+              const home = await page.evaluate(() => {
+                const room = document.querySelector('.room-stage')?.getBoundingClientRect();
+                const nav = document.querySelector('.topbar');
+                return {
+                  screen: document.querySelector('.screen.is-active')?.dataset.screen,
+                  imageWidth: document.querySelector('.room-art')?.naturalWidth,
+                  hotspots: document.querySelectorAll('.hotspot').length,
+                  roomWidth: room?.width,
+                  roomHeight: room?.height,
+                  navBlur: getComputedStyle(nav).backdropFilter,
+                  roomTitle: document.querySelector('.room-title')?.textContent
+                };
+              });
+              if (home.screen !== 'home' || home.imageWidth < 1000 || home.hotspots !== 6 || home.roomWidth < 900 || home.roomHeight < 500 || !home.navBlur.includes('blur') || !home.roomTitle.includes('اتاق شبانه')) {
                 throw new Error('Home screen did not render correctly: ' + JSON.stringify(home));
               }
-              await page.evaluate(() => document.querySelector('.hs-games').click());
+
+              await page.locator('.nav-link[data-go="games"]').click();
               await page.waitForFunction(() => document.querySelector('[data-screen="games"]')?.classList.contains('is-active'), { timeout: 5000 });
+
+              await page.locator('.nav-link[data-go="setup"]').click();
+              await page.waitForFunction(() => document.querySelector('[data-screen="setup"]')?.classList.contains('is-active'), { timeout: 5000 });
+              await page.locator('.part[data-part="gpu"]').click();
+              if ((await page.locator('.part[data-part="gpu"]').getAttribute('aria-pressed')) !== 'true') {
+                throw new Error('Component selection did not update');
+              }
+              if (await page.locator('#part-desc').count()) throw new Error('The removed component description remains');
+
+              await page.locator('.nav-link[data-go="ping"]').click();
+              await page.waitForFunction(() => document.querySelector('.ping-screen')?.classList.contains('is-active'), { timeout: 5000 });
+              await page.waitForTimeout(500);
+              const camera1 = await page.locator('.ping-camera').evaluate(el => getComputedStyle(el).transform);
+              await page.waitForTimeout(650);
+              const camera2 = await page.locator('.ping-camera').evaluate(el => getComputedStyle(el).transform);
+              if (camera1 === camera2) throw new Error('Ping camera is not tracking the moving trace');
+              await page.waitForFunction(() => document.querySelector('.ping-stats')?.classList.contains('is-revealed'), { timeout: 6000 });
+
+              await page.locator('.nav-link[data-go="links"]').click();
+              await page.waitForFunction(() => document.querySelector('.links-screen')?.classList.contains('is-active'), { timeout: 5000 });
+              await page.locator('.portal-project').hover();
+              await page.waitForFunction(() => document.querySelector('.magnifier')?.classList.contains('has-target'), { timeout: 3000 });
+              const lens = await page.locator('#magnifier-view .magnified-wall').count();
+              const lensText = await page.locator('#magnifier-view .portal.is-magnified').innerText();
+              const lensSize = await page.locator('.magnifier').evaluate(el => el.getBoundingClientRect().width);
+              if (lens !== 1 || !lensText.includes('RTX GAME') || lensSize < 145) {
+                throw new Error('The magnifier is not showing the real hovered content at the intended size');
+              }
+
+              await page.locator('.nav-link[data-go="music"]').click();
+              await page.waitForFunction(() => document.querySelector('.music-screen')?.classList.contains('is-active'), { timeout: 5000 });
+              const discStyles = await page.locator('.record-choice').evaluateAll(nodes => nodes.slice(0, 3).map(el => ({
+                color: getComputedStyle(el).getPropertyValue('--disc-color').trim(),
+                symbol: getComputedStyle(el.querySelector('.mini-vinyl'), '::after').content
+              })));
+              if (discStyles.some(x => !x.color || !x.symbol || x.symbol === 'none') || new Set(discStyles.map(x => x.color)).size !== 3) {
+                throw new Error('Vinyl discs need individual colors and center symbols: ' + JSON.stringify(discStyles));
+              }
+
+              await page.locator('.record-choice[data-track="1"]').dragTo(page.locator('#platter-drop'));
+              await page.waitForFunction(() => document.querySelector('#loaded-record')?.classList.contains('is-loaded') && !document.querySelector('#play-toggle')?.disabled, { timeout: 3000 });
+              if (!(await page.locator('.tonearm').evaluate(el => !el.classList.contains('is-engaged')))) {
+                throw new Error('Tonearm should remain raised until Play is pressed');
+              }
+              await page.locator('#play-toggle').click();
+              await page.waitForFunction(() => document.querySelector('#loaded-record')?.classList.contains('is-playing'), { timeout: 3000 });
+              const music = await page.evaluate(() => {
+                const disc = document.querySelector('#loaded-record');
+                const needle = document.querySelector('.arm-needle').getBoundingClientRect();
+                const platter = document.querySelector('#loaded-record').getBoundingClientRect();
+                const cx = needle.left + needle.width / 2;
+                const cy = needle.top + needle.height / 2;
+                return {
+                  spin: getComputedStyle(disc).animationName,
+                  arm: document.querySelector('.tonearm').classList.contains('is-engaged'),
+                  symbol: document.querySelector('.record-center b')?.textContent,
+                  needleOnDisc: cx >= platter.left && cx <= platter.right && cy >= platter.top && cy <= platter.bottom
+                };
+              });
+              if (music.spin !== 'mixo-vinyl-spin' || !music.arm || !music.symbol || music.symbol === 'MiXO' || !music.needleOnDisc) {
+                throw new Error('Playback, vinyl spin or stylus position is wrong: ' + JSON.stringify(music));
+              }
+              await page.locator('#play-toggle').click();
+              await page.waitForFunction(() => !document.querySelector('#loaded-record')?.classList.contains('is-playing'), { timeout: 3000 });
+              await page.locator('#eject-disc').click();
+              if (!(await page.locator('#play-toggle').isDisabled())) throw new Error('Eject did not reset the player');
               if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-              console.log('Browser smoke test passed: full-screen room=' + home.roomWidth + 'x' + home.roomHeight + '; image=' + home.imageWidth + 'px; hotspots=' + home.hotspots + '; GAMES navigation works.');
+              console.log('MiXO browser test passed: room, glass navigation, component selection, tracked ping, true magnifier, vinyl colors, drag-and-drop loading, playback rotation, aligned tonearm and eject.');
             } finally {
               await browser.close();
             }
