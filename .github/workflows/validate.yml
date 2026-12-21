@@ -106,7 +106,7 @@ jobs:
               const lensText = await page.locator('#magnifier-view .portal.is-magnified').innerText();
               const lensSize = await page.locator('.magnifier').evaluate(el => el.getBoundingClientRect().width);
               if (lens !== 1 || !lensText.includes('RTX GAME') || lensSize < 145) {
-                throw new Error('The magnifier is not showing the real hovered content at the intended size');
+                throw new Error('Magnifier diagnostics: ' + JSON.stringify({ lens, lensText, lensSize, view: await page.locator('#magnifier-view').evaluate(el => ({width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height, html: el.innerHTML.slice(0, 500)})), lensClass: await page.locator('.magnifier').getAttribute('class') }));
               }
 
               await navigate('music');
