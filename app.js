@@ -175,8 +175,8 @@
         lastTarget=target;
       }
 
-      const lensLinks=$('a',lensScene);
-      const sourceLinks=$('[data-eye-link]',wall);
+      const lensLinks=$$('a',lensScene);
+      const sourceLinks=$$('[data-eye-link]',wall);
       const targetIndex=sourceLinks.indexOf(target);
       lensLinks.forEach((link,index)=>link.classList.toggle('is-lens-hover',index===targetIndex));
 
@@ -222,7 +222,7 @@
       magnifier.dataset.pointerY=String(e.clientY);
       magnify(e,target);
       const rect=page.getBoundingClientRect(),nx=(e.clientX-rect.left)/rect.width-.5,ny=(e.clientY-rect.top)/rect.height-.5;
-      $('.eye .pupil',layer).forEach((p,i)=>{
+      $$('.eye .pupil',layer).forEach((p,i)=>{
         const shift=(i%3+1)*1.8;p.style.translate=(nx*shift*2)+'px '+(ny*shift)+'px';
       });
     });
