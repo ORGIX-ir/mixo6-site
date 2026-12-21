@@ -1012,11 +1012,11 @@ body.is-home .hotspot.hs-music{left:23.1%!important;top:49.4%!important;width:11
 
 /* Final tonearm landing geometry: stylus touches the outer groove, with one continuous pivot/arm/head. */
 .tonearm-arm{transform:rotate(5deg)!important}
-.tonearm.is-engaged .tonearm-arm{transform:rotate(55deg)!important}
+.tonearm.is-engaged .tonearm-arm{transform:rotate(-40deg)!important}
 .arm-bar{height:61%!important}
 @media(max-width:560px){
   .arm-bar{height:38%!important}
-  .tonearm.is-engaged .tonearm-arm{transform:rotate(0deg)!important}
+  .tonearm.is-engaged .tonearm-arm{transform:rotate(-40deg)!important}
 }
 
 /* Keep the magnifier glass at its designed size; only its opacity changes on entry/exit. */
