@@ -58,7 +58,7 @@
   }
   function loadDisc(index=selectedTrack){
     const t=tracks[index];if(!t)return;loadedTrack=index;
-    $('#loaded-record').classList.add('is-loaded');$('#loaded-record').classList.remove('is-playing');$('#platter-drop').classList.add('has-record');$('.tonearm').classList.remove('is-engaged');$('.tonearm-arm').style.setProperty('transform','rotate(5deg)','important');$('.tonearm-arm').style.setProperty('transform','rotate(5deg)','important');paintLoadedDisc(index);
+    $('#loaded-record').classList.add('is-loaded');$('#loaded-record').classList.remove('is-playing');$('#platter-drop').classList.add('has-record');$('.tonearm').classList.remove('is-engaged');$('.tonearm-arm').style.setProperty('transform','rotate(5deg)','important');paintLoadedDisc(index);
     $('#deck-song-title').textContent=t.title;$('#deck-artist').textContent=t.artist;
     $('#load-disc').disabled=false;$('#load-disc').textContent='تعویض دیسک';$('#play-toggle').disabled=false;
     $('#play-toggle').innerHTML='<span class="play-icon">▶</span> شروع پخش';$('#eject-disc').disabled=false;
