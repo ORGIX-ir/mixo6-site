@@ -66,7 +66,7 @@
   }
   function playLoaded(){
     if(loadedTrack===null)return;$('#soundcloud-player').src=embedUrl(tracks[loadedTrack],true);
-    $('#loaded-record').classList.add('is-playing');$('.music-screen').classList.add('is-playing');$('.tonearm').classList.add('is-engaged');$('.tonearm-arm').style.setProperty('transform','rotate(-40deg)','important');
+    $('#loaded-record').classList.add('is-playing');$('.music-screen').classList.add('is-playing');$('.tonearm').classList.add('is-engaged');$('.tonearm-arm').style.setProperty('transform','rotate(35deg)','important');
     $('#play-toggle').innerHTML='<span class="play-icon">Ⅱ</span> توقف پخش';
   }
   function pauseLoaded(){
