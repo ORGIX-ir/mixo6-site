@@ -166,6 +166,25 @@
     window.addEventListener('resize',()=>{if(innerWidth>900){$('.main-nav').classList.remove('is-open');$('#menu-toggle').classList.remove('is-open');$('#menu-toggle').setAttribute('aria-expanded','false')}});
     wireMusic();wireEyes();
   }
-  function boot(){navUpdate();wire();setSelectedTrack(0)}
+  async function loadRoomArtwork(){
+    const image=$('.room-stage .room-art');
+    if(!image)return;
+    try{
+      const names=Array.from({length:9},(_,i)=>'part-'+String(i).padStart(2,'0')+'.txt');
+      const responses=await Promise.all(names.map(name=>fetch('./assets/room-source/'+name+'?v=20261221',{cache:'no-store'})));
+      if(responses.some(response=>!response.ok))throw new Error('Room image pieces could not be loaded');
+      const encoded=(await Promise.all(responses.map(response=>response.text()))).join('').replace(/\\s+/g,'');
+      const raw=atob(encoded);
+      const bytes=new Uint8Array(raw.length);
+      for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+      if(bytes.length!==62242||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP')throw new Error('Room image validation failed');
+      const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+      const previous=image.dataset.roomBlobUrl;
+      image.addEventListener('load',()=>{if(previous)URL.revokeObjectURL(previous)},{once:true});
+      image.dataset.roomBlobUrl=url;
+      image.src=url;
+    }catch(error){console.warn('MiXO room artwork fallback:',error)}
+  }
+  function boot(){navUpdate();wire();setSelectedTrack(0);loadRoomArtwork()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();

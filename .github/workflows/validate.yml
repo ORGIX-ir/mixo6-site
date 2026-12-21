@@ -19,11 +19,11 @@ jobs:
           python - <<'PY'
           import base64
           from pathlib import Path
-          parts = sorted(Path("assets/_room-source").glob("part-*.txt"))
-          assert len(parts) == 8, f"Expected 8 image chunks, got {len(parts)}"
+          parts = sorted(Path("assets/room-source").glob("part-*.txt"))
+          assert len(parts) == 9, f"Expected 8 image chunks, got {len(parts)}"
           encoded = "".join(p.read_text(encoding="ascii").strip() for p in parts)
           image = base64.b64decode(encoded, validate=True)
-          assert len(image) == 48362, f"Unexpected image size: {len(image)}"
+          assert len(image) == 62242, f"Unexpected image size: {len(image)}"
           assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", "Invalid WebP file"
           print(f"Room image is valid: {len(image)} bytes")
           PY

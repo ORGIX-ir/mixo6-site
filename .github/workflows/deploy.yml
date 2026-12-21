@@ -27,7 +27,7 @@ jobs:
           import base64
           import shutil
           from pathlib import Path
-          source = Path("assets/_room-source")
+          source = Path("assets/room-source")
           parts = sorted(source.glob("part-*.txt"))
           if len(parts) != 9:
               raise SystemExit(f"Expected 9 room-image chunks, got {len(parts)}")
