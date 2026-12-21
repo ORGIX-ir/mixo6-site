@@ -36,6 +36,45 @@ jobs:
           assert 'src="./assets/mixo-room.webp?v=20261221-3"' in html
           print("New MiXO room image is present and referenced.")
           PY
+      - name: Browser smoke test
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/mixo-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          node - <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+            try {
+              const page = await browser.newPage({ viewport: { width: 1600, height: 950 } });
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+              if (!response || !response.ok()) throw new Error('Local page did not return HTTP 200');
+              await page.waitForFunction(() => {
+                const image = document.querySelector('.room-art');
+                return image && image.complete && image.naturalWidth > 0;
+              }, { timeout: 10000 });
+              const home = await page.evaluate(() => ({
+                active: document.querySelector('.screen.is-active')?.dataset.screen,
+                homeMode: document.body.classList.contains('is-home'),
+                imageWidth: document.querySelector('.room-art')?.naturalWidth,
+                hotspots: document.querySelectorAll('.hotspot').length
+              }));
+              if (home.active !== 'home' || !home.homeMode || home.imageWidth < 1000 || home.hotspots < 5) {
+                throw new Error('Home screen did not render correctly: ' + JSON.stringify(home));
+              }
+              await page.locator('.hs-games').click();
+              await page.waitForFunction(() => document.querySelector('[data-screen="games"]')?.classList.contains('is-active'), { timeout: 5000 });
+              if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
+              console.log('Browser smoke test passed: room image=' + home.imageWidth + 'px; hotspots=' + home.hotspots + '; GAMES navigation works.');
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
       - name: Check CSS structure
         run: |
           python - <<'PY'
