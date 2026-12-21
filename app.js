@@ -178,7 +178,18 @@
       const lensLinks=$$('a',lensScene);
       const sourceLinks=$$('[data-eye-link]',wall);
       const targetIndex=sourceLinks.indexOf(target);
-      lensLinks.forEach((link,index)=>link.classList.toggle('is-lens-hover',index===targetIndex));
+      lensLinks.forEach((link,index)=>{
+        const selected=index===targetIndex;
+        link.classList.toggle('is-lens-hover',selected);
+        if(selected){
+          /* Inline copied styles are intentional; override them for the live focused area. */
+          link.style.setProperty('opacity','1','important');
+          link.style.setProperty('filter','none','important');
+          link.style.setProperty('transform','scale(1.08) rotate(0deg)','important');
+          link.style.setProperty('color','#f4f6ff','important');
+          link.style.setProperty('text-shadow','0 0 18px rgba(120,229,223,.4)','important');
+        }
+      });
 
       const viewRect=view.getBoundingClientRect();
       const x=viewRect.width/2-(event.clientX-sourceRect.left)*lensScale;
