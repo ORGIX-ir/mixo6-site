@@ -183,6 +183,7 @@
         link.classList.toggle('is-lens-hover',selected);
         if(selected){
           /* Inline copied styles are intentional; override them for the live focused area. */
+          link.style.setProperty('transition','none','important');
           link.style.setProperty('opacity','1','important');
           link.style.setProperty('filter','none','important');
           link.style.setProperty('transform','scale(1.08) rotate(0deg)','important');
