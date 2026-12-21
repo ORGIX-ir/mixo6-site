@@ -26,7 +26,7 @@ jobs:
               throw new Error('Missing multi-element selector: ' + selector);
             }
           }
-          if (!app.includes("function boot(){navUpdate();wire();setSelectedTrack(0)}")) throw new Error('Unexpected boot function');
+          if (!app.includes("function boot(){navUpdate();wire();paintRack();setSelectedTrack(0)}")) throw new Error('Unexpected boot function');
           JS
       - name: Check room image
         run: |
