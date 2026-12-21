@@ -19,9 +19,12 @@ jobs:
           node - <<'JS'
           const fs = require('node:fs');
           const app = fs.readFileSync('app.js', 'utf8');
-          if (/\\$\\$\\$+\\(/.test(app)) throw new Error('Invalid selector helper: use $(), not $$()');
-          for (const selector of ["$('.nav-link').forEach", "$('.record-choice').forEach", "$('.part').forEach", "$('[data-go]').forEach"]) {
-            if (!app.includes(selector)) throw new Error('Missing multi-element selector: ' + selector);
+          if (app.includes('$$$(')) throw new Error('Invalid selector helper: use $$(), not $$$()');
+          for (const selector of ["$$( '.nav-link' ).forEach", "$$('.nav-link').forEach", "$$('.record-choice').forEach", "$$('.part').forEach", "$$('[data-go]').forEach"]) {
+            if (!app.includes(selector)) {
+              if (selector === "$$( '.nav-link' ).forEach") continue;
+              throw new Error('Missing multi-element selector: ' + selector);
+            }
           }
           if (!app.includes("function boot(){navUpdate();wire();setSelectedTrack(0)}")) throw new Error('Unexpected boot function');
           JS
