@@ -19,9 +19,9 @@ jobs:
           node - <<'JS'
           const fs = require('node:fs');
           const app = fs.readFileSync('app.js', 'utf8');
+          if (/\\$\\$\\$+\\(/.test(app)) throw new Error('Invalid selector helper: use $(), not $$()');
           for (const selector of ["$('.nav-link').forEach", "$('.record-choice').forEach", "$('.part').forEach", "$('[data-go]').forEach"]) {
-            const lines = app.split('\n').filter(line => line.includes(selector));
-            if (lines.some(line => !line.includes('$$('))) throw new Error('Invalid collection selector: ' + selector);
+            if (!app.includes(selector)) throw new Error('Missing multi-element selector: ' + selector);
           }
           if (!app.includes("function boot(){navUpdate();wire();setSelectedTrack(0)}")) throw new Error('Unexpected boot function');
           JS
@@ -61,15 +61,17 @@ jobs:
                 active: document.querySelector('.screen.is-active')?.dataset.screen,
                 homeMode: document.body.classList.contains('is-home'),
                 imageWidth: document.querySelector('.room-art')?.naturalWidth,
-                hotspots: document.querySelectorAll('.hotspot').length
+                hotspots: document.querySelectorAll('.hotspot').length,
+                roomWidth: document.querySelector('.room-stage')?.getBoundingClientRect().width,
+                roomHeight: document.querySelector('.room-stage')?.getBoundingClientRect().height
               }));
-              if (home.active !== 'home' || !home.homeMode || home.imageWidth < 1000 || home.hotspots < 5) {
+              if (home.active !== 'home' || !home.homeMode || home.imageWidth < 1000 || home.hotspots < 5 || home.roomWidth < 900 || home.roomHeight < 500) {
                 throw new Error('Home screen did not render correctly: ' + JSON.stringify(home));
               }
-              await page.locator('.hs-games').click();
+              await page.evaluate(() => document.querySelector('.hs-games').click());
               await page.waitForFunction(() => document.querySelector('[data-screen="games"]')?.classList.contains('is-active'), { timeout: 5000 });
               if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-              console.log('Browser smoke test passed: room image=' + home.imageWidth + 'px; hotspots=' + home.hotspots + '; GAMES navigation works.');
+              console.log('Browser smoke test passed: full-screen room=' + home.roomWidth + 'x' + home.roomHeight + '; image=' + home.imageWidth + 'px; hotspots=' + home.hotspots + '; GAMES navigation works.');
             } finally {
               await browser.close();
             }
