@@ -128,14 +128,14 @@ jobs:
               const music = await page.evaluate(() => {
                 const disc = document.querySelector('#loaded-record');
                 const needle = document.querySelector('.arm-needle').getBoundingClientRect();
-                const platter = document.querySelector('#loaded-record').getBoundingClientRect();
+                const platter = document.querySelector('#loaded-record').getBoundingClientRect();\n                const arm = document.querySelector('.tonearm').getBoundingClientRect();\n                const bar = document.querySelector('.arm-bar').getBoundingClientRect();\n                const deck = document.querySelector('.deck-mechanics').getBoundingClientRect();
                 const cx = needle.left + needle.width / 2;
                 const cy = needle.top + needle.height / 2;
                 return {
                   spin: getComputedStyle(disc).animationName,
                   arm: document.querySelector('.tonearm').classList.contains('is-engaged'),
                   symbol: document.querySelector('.record-center b')?.textContent,
-                  needleOnDisc: cx >= platter.left && cx <= platter.right && cy >= platter.top && cy <= platter.bottom
+                  needleOnDisc: cx >= platter.left && cx <= platter.right && cy >= platter.top && cy <= platter.bottom,\n                  geometry: {needle:{left:needle.left,top:needle.top,right:needle.right,bottom:needle.bottom,cx,cy},disc:{left:platter.left,top:platter.top,right:platter.right,bottom:platter.bottom},arm:{left:arm.left,top:arm.top,width:arm.width,height:arm.height},bar:{left:bar.left,top:bar.top,right:bar.right,bottom:bar.bottom},deck:{left:deck.left,top:deck.top,width:deck.width,height:deck.height},rotation:getComputedStyle(document.querySelector('.tonearm-arm')).transform}
                 };
               });
               if (music.spin !== 'mixo-vinyl-spin' || !music.arm || !music.symbol || music.symbol === 'MiXO' || !music.needleOnDisc) {
